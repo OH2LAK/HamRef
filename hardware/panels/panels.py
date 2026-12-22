@@ -8,7 +8,7 @@ The main PCB (100 mm wide) is centred in the 105 mm panel. Main-PCB coordinates:
   rear panel:  panel_x = X0 + 100 - board_x   (seen from behind, mirrored)
 Usage: panels.py <output dir>   (KiCad 7 Python API)
 """
-import sys, os, math, json
+import sys, os, re, math, json
 import pcbnew
 from pcbnew import FromMM as mm
 
@@ -27,6 +27,53 @@ CL = 0.3                       # copper to cut-out / edge clearance
 
 def zy(z): return PH - z       # height above the outer case bottom -> panel y
 def V(x, y): return pcbnew.VECTOR2I(mm(x), mm(y))
+
+STACKUP = """    (stackup
+      (layer "F.SilkS" (type "Top Silk Screen") (color "White"))
+      (layer "F.Paste" (type "Top Solder Paste"))
+      (layer "F.Mask" (type "Top Solder Mask") (color "Black") (thickness 0.01))
+      (layer "F.Cu" (type "copper") (thickness 0.035))
+      (layer "dielectric 1" (type "core") (thickness 1.91) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+      (layer "B.Cu" (type "copper") (thickness 0.035))
+      (layer "B.Mask" (type "Bottom Solder Mask") (color "Black") (thickness 0.01))
+      (layer "B.Paste" (type "Bottom Solder Paste"))
+      (layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))
+      (copper_finish "None")
+      (dielectric_constraints no)
+    )
+"""
+def add_stackup(path):
+    """2.0 mm board, black mask, white silk: the KiCad 3D viewer shows the panel as ordered"""
+    t = open(path).read()
+    if '(stackup' in t: return
+    t = re.sub(r'\(thickness [\d.]+\)', '(thickness 2)', t, count=1)
+    open(path, 'w').write(t.replace('  (setup\n', '  (setup\n' + STACKUP, 1))
+
+def wrl_box(path, boxes):
+    """simple 3D model; boxes: (cx, cy, z0, w, h, d, (r, g, b)) in mm. VRML units are 0.1 inch."""
+    u = 1 / 2.54; out = ['#VRML V2.0 utf8']
+    for cx, cy, z0, w, h, d, col in boxes:
+        out.append('Transform { translation %.5f %.5f %.5f children Shape { appearance Appearance { material Material '
+                   '{ diffuseColor %.2f %.2f %.2f specularColor 0.4 0.4 0.4 shininess 0.3 } } geometry Box { size %.5f %.5f %.5f } } }'
+                   % (cx*u, cy*u, (z0 + d/2)*u, col[0], col[1], col[2], w*u, h*u, d*u))
+    os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'w').write('\n'.join(out) + '\n')
+def add_models(path):
+    """3D models for the front panel parts (z > 0 = away from the panel on the inside): KiCad library models for the 0603 and
+    SOD-323 parts, plain boxes for the OLED glass with its FPC and for the reverse-mount LEDs (body in the panel aperture)"""
+    sh = os.path.join(OUT, 'panels.3dshapes'); lib = '${%s}/' % os.environ.get('MODEL_VAR', 'KICAD10_3DMODEL_DIR')
+    gold, white, glass = (0.8, 0.7, 0.3), (0.92, 0.92, 0.88), (0.03, 0.03, 0.05)
+    wrl_box(os.path.join(sh, 'SK6812MINI-E.wrl'), [(0, 0, -1.3, 3.2, 2.8, 1.8, white)] + [(sx*2.1, sy*0.75, 0.02, 1.4, 0.6, 0.15, gold) for sx in (-1, 1) for sy in (-1, 1)])
+    wrl_box(os.path.join(sh, 'OLED_0.91in_glass_FPC.wrl'), [(24.5, 0, 0.05, 30.0, 11.5, 1.2, glass), (4.25, 0, 0.05, 10.5, 9.1, 0.12, (0.75, 0.45, 0.1))])
+    b = pcbnew.LoadBoard(path)
+    for f in b.GetFootprints():
+        r, v = f.GetReference(), f.GetValue()
+        m = ('${KIPRJMOD}/panels.3dshapes/SK6812MINI-E.wrl' if r.startswith('LED') else '${KIPRJMOD}/panels.3dshapes/OLED_0.91in_glass_FPC.wrl' if r == 'DS1' else
+             lib + 'Diode_SMD.3dshapes/D_SOD-323.step' if 'SOD-323' in v else lib + 'Resistor_SMD.3dshapes/R_0603_1608Metric.step' if r[0] == 'R' and '0603' in v else
+             lib + 'Capacitor_SMD.3dshapes/C_0603_1608Metric.step' if r[0] == 'C' and '0603' in v else None)
+        if m is None or f.Models().size(): continue
+        x = pcbnew.FP_3DMODEL(); x.m_Filename = m; x.m_Scale = pcbnew.VECTOR3D(1, 1, 1); x.m_Rotation = pcbnew.VECTOR3D(0, 0, 0); x.m_Offset = pcbnew.VECTOR3D(0, 0, 0)
+        f.Models().push_back(x)
+    pcbnew.SaveBoard(path, b)
 
 class Panel:
     def __init__(self, name):
@@ -124,6 +171,7 @@ class Panel:
         ds = self.b.GetDesignSettings(); ds.m_CopperEdgeClearance = mm(CL); ds.m_MinClearance = mm(0.2)
         self.b.BuildConnectivity(); pcbnew.SaveBoard(out, self.b)
         b2 = pcbnew.LoadBoard(out); zs = b2.Zones(); pcbnew.ZONE_FILLER(b2).Fill(zs); pcbnew.SaveBoard(out, b2)
+        add_models(out); add_stackup(out)
         pro = os.path.join(OUT, 'panel_%s.kicad_pro' % self.name)
         json.dump({'meta': {'filename': os.path.basename(pro), 'version': 1}, 'board': {'design_settings': {'rules': {
             'min_copper_edge_clearance': CL, 'min_clearance': 0.2, 'min_hole_clearance': 0.25, 'min_hole_to_hole': 0.5}}}},

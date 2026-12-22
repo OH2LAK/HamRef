@@ -38,6 +38,19 @@
   )
 
   (setup
+    (stackup
+      (layer "F.SilkS" (type "Top Silk Screen") (color "White"))
+      (layer "F.Paste" (type "Top Solder Paste"))
+      (layer "F.Mask" (type "Top Solder Mask") (color "Black") (thickness 0.01))
+      (layer "F.Cu" (type "copper") (thickness 0.035))
+      (layer "dielectric 1" (type "core") (thickness 1.91) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
+      (layer "B.Cu" (type "copper") (thickness 0.035))
+      (layer "B.Mask" (type "Bottom Solder Mask") (color "Black") (thickness 0.01))
+      (layer "B.Paste" (type "Bottom Solder Paste"))
+      (layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))
+      (copper_finish "None")
+      (dielectric_constraints no)
+    )
     (pad_to_mask_clearance 0)
     (pcbplotparams
       (layerselection 0x00010fc_ffffffff)
@@ -182,6 +195,11 @@
       (net 6 "3V3") (thermal_bridge_angle 45) (tstamp 88f496f8-628c-41a8-9a1e-2073b5244855))
     (pad "2" smd rect (at 1.15 0) (size 0.7 0.6) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 7 "RES") (thermal_bridge_angle 45) (tstamp 3081438b-2143-4593-be01-701f0b49a10d))
+    (model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SOD-323.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -200,6 +218,11 @@
       (net 13 "5V") (thermal_bridge_angle 45) (tstamp 4bafe29d-3041-456a-9e57-c8f07f24aa37))
     (pad "2" smd rect (at 0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp 39a90217-83bd-4157-abc0-f5c89fd5cc74))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -218,6 +241,11 @@
       (net 2 "C2P") (thermal_bridge_angle 45) (tstamp 8798eaf0-007e-4a1c-898c-4ce35871a745))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 3 "C2N") (thermal_bridge_angle 45) (tstamp 9aa9469e-6497-4297-9575-5b7c75051bfc))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -236,6 +264,11 @@
       (net 7 "RES") (thermal_bridge_angle 45) (tstamp cb5dd3f5-85ca-4d7b-a3ce-8e2a534b1d17))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 6 "3V3") (thermal_bridge_angle 45) (tstamp 1b4741bd-6bf9-4a03-ba49-47b57149bef3))
+    (model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -270,6 +303,11 @@
       (net 11 "VCOMH") (thermal_bridge_angle 45) (tstamp 65850a79-1254-4e12-bc7d-9d064400487c))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp bf587b27-fad6-46e8-819d-7ddd697c496b))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -288,6 +326,11 @@
       (net 12 "VCC") (thermal_bridge_angle 45) (tstamp 3938136e-8256-4947-a751-3fe445c2a6a1))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp c49101b9-4e72-46ac-bb54-ede18c84b31e))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -306,6 +349,11 @@
       (net 12 "VCC") (thermal_bridge_angle 45) (tstamp a0ca8419-7da2-4ffc-b1be-ceef08c6d1eb))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp 08b6dd28-4a35-43f6-8f26-0bc63baf5175))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -324,6 +372,11 @@
       (net 10 "IREF") (thermal_bridge_angle 45) (tstamp 30fea593-543f-42f7-ab0b-bdfd790bf4f8))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp ea0bc8a3-e590-437a-98a1-552a669bd637))
+    (model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -346,6 +399,11 @@
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp 444012a3-1c90-40cb-9899-dfd2b53faae8))
     (pad "4" smd rect (at -2.65 0.75) (size 1.2 0.9) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 15 "DIN") (thermal_bridge_angle 45) (tstamp daeabd32-b670-438b-8ad3-afc7eb229951))
+    (model "${KIPRJMOD}/panels.3dshapes/SK6812MINI-E.wrl"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -412,6 +470,11 @@
       (net 4 "C1P") (thermal_bridge_angle 45) (tstamp d61e39db-da21-46ec-9a9a-58a2cd2304b4))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 5 "C1N") (thermal_bridge_angle 45) (tstamp bce952a7-b8db-4cb1-8757-f037a2d2e7ae))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -462,6 +525,11 @@
       (net 7 "RES") (thermal_bridge_angle 45) (tstamp c6362d1f-e775-4e5f-83b4-12bb85f30b76))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp 7643e3b0-7f8d-412f-a8c5-8f7839e9ac2c))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -504,6 +572,11 @@
       (net 11 "VCOMH") (thermal_bridge_angle 45) (tstamp 63fe0665-4bb7-44ba-9471-7b8945acc58b))
     (pad "14" smd rect (at 0 -4.03) (size 4 0.35) (layers "B.Cu" "B.Mask")
       (net 12 "VCC") (thermal_bridge_angle 45) (tstamp a5956022-65c8-4f2f-9d49-c907056395a0))
+    (model "${KIPRJMOD}/panels.3dshapes/OLED_0.91in_glass_FPC.wrl"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -522,6 +595,11 @@
       (net 6 "3V3") (thermal_bridge_angle 45) (tstamp 89ec660d-ff50-403e-baec-bbe2de2c2776))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp 192768c8-5c66-4c70-b009-3b866d30134d))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -544,6 +622,11 @@
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp 4496d633-0947-4ab3-8d38-b2abe8ffeef5))
     (pad "4" smd rect (at -2.65 0.75) (size 1.2 0.9) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 14 "LED12") (thermal_bridge_angle 45) (tstamp 8c2e7e7a-8a87-4a12-8f2f-fe53e2c35a70))
+    (model "${KIPRJMOD}/panels.3dshapes/SK6812MINI-E.wrl"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -562,6 +645,11 @@
       (net 6 "3V3") (thermal_bridge_angle 45) (tstamp 1b87d453-4aeb-4945-8d69-060cdb00d45c))
     (pad "2" smd rect (at -0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp 5c29c467-3ec4-4f1f-9abf-b4b479a75def))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (footprint "" (layer "B.Cu")
@@ -580,6 +668,11 @@
       (net 13 "5V") (thermal_bridge_angle 45) (tstamp ed0d21e4-3674-4888-a72d-7347c1894782))
     (pad "2" smd rect (at 0.825 0) (size 0.8 0.95) (layers "B.Cu" "B.Paste" "B.Mask")
       (net 1 "GND") (thermal_bridge_angle 45) (tstamp b2dbe4ac-f407-4bc8-a4c2-4530c1fdd53a))
+    (model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+      (offset (xyz 0 0 0))
+      (scale (xyz 1 1 1))
+      (rotate (xyz 0 0 0))
+    )
   )
 
   (gr_line (start 20.8 13.9) (end 20.8 4.9)

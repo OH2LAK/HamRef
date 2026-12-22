@@ -122,9 +122,27 @@ docs/                  Architecture notes, hardware plans, images
 
 Front and rear panels are 2 mm FR4 PCBs (matte black solder mask, white silkscreen), generated in `hardware/panels/`.
 
-![Front panel](docs/images/panel_front_outside.png)
+3D views from KiCad. The green colour is only the KiCad default: the real panels are matte black.
 
-![Rear panel](docs/images/panel_rear_outside.png)
+<p align="center">
+  <img width="800" alt="Front panel, outside" src="docs/images/HamREF_frontpanel_PCB-front.gif" /><br>
+  <em>Front panel, outside: OLED window, GPSDO and NTP status LEDs, hole for the rotary encoder.</em>
+</p>
+
+<p align="center">
+  <img width="800" alt="Front panel, inside" src="docs/images/HamREF_frontpanel_PCB-back.gif" /><br>
+  <em>Front panel, inside: OLED glass with its flex cable, reverse-mount LEDs, and six pads that solder to the main PCB.</em>
+</p>
+
+<p align="center">
+  <img width="800" alt="Rear panel, outside" src="docs/images/HamREF_backpanel_PCB-front.gif" /><br>
+  <em>Rear panel, outside: USB-C, AUX RF out, 1PPS, 10 MHz and GNSS antenna.</em>
+</p>
+
+<p align="center">
+  <img width="800" alt="Rear panel, inside" src="docs/images/HamREF_backpanel_PCB-back.gif" /><br>
+  <em>Rear panel, inside.</em>
+</p>
 
 The rear panel lets you choose the connector type for each of the three outputs (10 MHz, 1PPS, AUX) when you build it. The holes are milled for **SMA** bulkhead connectors (D-shaped, so the connector cannot turn). Around each of them is a perforated outline of the larger **BNC** D-hole (9.7 mm, 9.0 mm across the flat): to fit a BNC connector, break out the perforated ring and file the edge smooth. The GNSS antenna input is always SMA and has no perforation.
 
