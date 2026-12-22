@@ -11,8 +11,14 @@ python3 "$T/build.py" "$OUT"                      # schematics + parts.json
 python3 "$T/erclite.py" "$OUT/n.net"
 W=$(mktemp -d); cp -r "$OUT"/* "$W"/
 "$T/route.sh" "$W"
+# links Freerouting leaves open in this placement (see hand_fixes.py), then refill the pours
+python3 "$T/hand_fixes.py" "$W/routed.kicad_pcb" "$W/routed.kicad_pcb"
+python3 "$T/power_pours.py" "$W/routed.kicad_pcb" "$W/routed.kicad_pcb"   # wide copper for the OCXO 5 V supply path
+python3 -c "import pcbnew,sys; b=pcbnew.LoadBoard(sys.argv[1]); pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.Save(sys.argv[1])" "$W/routed.kicad_pcb"
 cp "$W/routed.kicad_pcb" "$OUT/hamref_proto_v0_1.kicad_pcb"
 rm -rf "$OUT/hamref.3dshapes"; cp -r "$W/hamref.3dshapes" "$OUT/"   # simple 3D boxes for OCXO + RP2350-Plus
 (cd "$OUT" && kicad-cli pcb export pdf -l F.Cu,In1.Cu,In2.Cu,B.Cu,F.SilkS,Edge.Cuts -o hamref_proto_v0_1_pcb.pdf hamref_proto_v0_1.kicad_pcb >/dev/null 2>&1; kicad-cli sch export pdf -o hamref_proto_v0_1_schematic.pdf hamref_proto_v0_1.kicad_sch)
 python3 "$T/gendoc.py" "$OUT" "$T/../../docs/hardware/proto-v0.1-schematic-plan.md"
 rm -f "$OUT/n.net" "$OUT/parts.json"
+/usr/bin/python3 "$T/make_fab.py" "$OUT"                   # JLCPCB Gerbers, BOM/CPL, order lists -> $OUT/fab
+"$T/make_panels.sh"                                      # front/rear panel PCBs + Gerbers -> hardware/panels

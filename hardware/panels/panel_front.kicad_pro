@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "filename": "panel_front.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_copper_edge_clearance": 0.3,
+        "min_clearance": 0.2,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.5
+      }
+    }
+  }
+}

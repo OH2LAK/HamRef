@@ -7,7 +7,7 @@ for ref,pin,fn in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)(?: \(p
 secs=collections.OrderedDict()
 for p in parts: secs.setdefault(p['sheet'],[]).append(p)
 intro={
-'Power':'5V_USB (moduulin VBUS) tai 5V_EXT valitaan jumpperilla JP1 -> 5V_MAIN. TVS (SMBJ5.0A), Schottky moduulin VSYS:lle, TPS2065C OCXO:n virtakytkimenä (EN = GP21, pakko-päälle JP2), LP5907-3.3 puhtaana 3V3_GNSS:nä, ferriittisuodatettu 5V_DAC, 5V-mittaus ADC:lle (GP26), testipisteet. Ei kiinnitysreikiä: levy liukuu kotelon uriin.',
+'Power':'5V_USB (moduulin VBUS) tai 5V_EXT valitaan jumpperilla JP1 -> 5V_MAIN. TVS (SMBJ5.0A), Schottky moduulin VSYS:lle, TPS2065C OCXO:n virtakytkimenä (EN = GP21, vikalippu FLT = GP16), LP5907-3.3 puhtaana 3V3_GNSS:nä, ferriittisuodatettu 5V_DAC, 5V-mittaus ADC:lle (GP26), testipisteet. Ei kiinnitysreikiä: levy liukuu kotelon uriin.',
 'GNSS':'LEA-M8S 3V3_GNSS:llä. UART GP0/GP1, RESET (GP9, ei ajeta ylös), EXTINT0 (GP10), TIMEPULSE -> 74LVC1G17 -> PPS_GNSS (GP6). VDD_USB maahan, V_BCKP = VCC. Antennibias VCC_RF -> 10 ohm -> V_ANT, 10 nF V_ANT:ssä. SMA takapaneelille.',
 'Clock':'CTI OSC5A2B02 (5V_OCXO), EFC: AD5693R (I2C1 0x4C, 5V_DAC) -> 2x (4.7k + 10uF) -> EFC, takaisinluku jakajalla ADC_EFC (GP28), NTC (GP27). OCXO -> 74LVC1G17 (3V3) -> GP7 + Si5351C CLKIN; erillinen 74AHCT1G125 (5V_OCXO) -> REF OUT BNC. 1PPS OUT: JP3 valitsee GNSS/MCU, 74LVC1G125 -> BNC. Si5351C (I2C0 0x60, CLKIN = OCXO) CLK0 -> AUX OUT BNC; XTAL-jalanjälki DNP.',
 'MCU_UI':'RP2350-Plus (omat symboli ja jalanjälki), I2C0-pullupit, OLED-, enkooderi- ja LED-liittimet (WS2812 tasonsiirto 74AHCT1G125 5V:lle), GNSS-reset-, RUN- ja spare-GPIO-liittimet.'}

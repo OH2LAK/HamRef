@@ -12,13 +12,13 @@ Tila: **v0.1 luonnos**, ei vielä layoutia. Kaaviot käyttävät global label -k
 
 ## Sivu: Power
 
-5V_USB (moduulin VBUS) tai 5V_EXT valitaan jumpperilla JP1 -> 5V_MAIN. TVS (SMBJ5.0A), Schottky moduulin VSYS:lle, TPS2065C OCXO:n virtakytkimenä (EN = GP21, pakko-päälle JP2), LP5907-3.3 puhtaana 3V3_GNSS:nä, ferriittisuodatettu 5V_DAC, 5V-mittaus ADC:lle (GP26), testipisteet. Ei kiinnitysreikiä: levy liukuu kotelon uriin.
+5V_USB (moduulin VBUS) tai 5V_EXT valitaan jumpperilla JP1 -> 5V_MAIN. TVS (SMBJ5.0A), Schottky moduulin VSYS:lle, TPS2065C OCXO:n virtakytkimenä (EN = GP21, vikalippu FLT = GP16), LP5907-3.3 puhtaana 3V3_GNSS:nä, ferriittisuodatettu 5V_DAC, 5V-mittaus ADC:lle (GP26), testipisteet. Ei kiinnitysreikiä: levy liukuu kotelon uriin.
 
 | Viite | Osa | Arvo | Jalanjälki | MPN | Pinnit → netit |
 |---|---|---|---|---|---|
 | J1 | Conn_01x02 | 5V_EXT | Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical |  | 1(Pin_1)→5V_EXT; 2(Pin_2)→GND |
-| F1 | Polyfuse | 1.1A hold | Fuse:Fuse_1812_4532Metric | MF-MSMF110/16X-2 | 1→VBUS_MOD; 2→5V_USB _verify package/footprint_ |
-| JP1 | Conn_01x03 | JP1 PWR SEL | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical |  | 1(Pin_1)→5V_USB; 2(Pin_2)→5V_MAIN; 3(Pin_3)→5V_EXT |
+| F1 | Polyfuse | 1.1A hold | Fuse:Fuse_1812_4532Metric | MF-MSMF110/16-2 | 1→VBUS_MOD; 2→5V_USB _verify package/footprint_ |
+| JP1 | Conn_01x03 | JP1 PWR SEL | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical_SMD_Pin1Left |  | 1(Pin_1)→5V_USB; 2(Pin_2)→5V_MAIN; 3(Pin_3)→5V_EXT |
 | D1 | D_TVS | SMBJ5.0A | Diode_SMD:D_SMB | SMBJ5.0A | 1(A1)→5V_MAIN; 2(A2)→GND _unidirectional: cathode (pad 1) to 5V_MAIN_ |
 | D2 | D_Schottky | SS14 | Diode_SMD:D_SMA | SS14 | 1(K)→VSYS; 2(A)→5V_MAIN _cathode to module VSYS_ |
 | C1 | C_Polarized | 100uF 10V | Capacitor_THT:CP_Radial_D6.3mm_P2.50mm |  | 1→5V_MAIN; 2→GND |
@@ -26,7 +26,6 @@ Tila: **v0.1 luonnos**, ei vielä layoutia. Kaaviot käyttävät global label -k
 | U1 | TPS2065CDBV | TPS2065C | Package_TO_SOT_SMD:SOT-23-5 | TPS2065CDBVR | 1(OUT)→5V_OCXO; 2(GND)→GND; 3(~{FLT})→OCXO_FLT; 4(EN)→OCXO_EN; 5(IN)→5V_MAIN _fixed ~1A limit, active-high EN, soft start_ |
 | R1 | R | 100k | Resistor_SMD:R_0402_1005Metric |  | 1→OCXO_EN; 2→GND |
 | R2 | R | 100k | Resistor_SMD:R_0402_1005Metric |  | 1→OCXO_FLT; 2→3V3 |
-| JP2 | Conn_01x02 | JP2 OCXO FORCE-ON | Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical |  | 1(Pin_1)→OCXO_EN; 2(Pin_2)→5V_MAIN |
 | C3 | C | 10uF 10V | Capacitor_SMD:C_0805_2012Metric |  | 1→5V_OCXO; 2→GND |
 | C4 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→5V_OCXO; 2→GND |
 | C5 | C_Polarized | 100uF 10V | Capacitor_THT:CP_Radial_D6.3mm_P2.50mm |  | 1→5V_OCXO; 2→GND |
@@ -54,7 +53,7 @@ LEA-M8S 3V3_GNSS:llä. UART GP0/GP1, RESET (GP9, ei ajeta ylös), EXTINT0 (GP10)
 | Viite | Osa | Arvo | Jalanjälki | MPN | Pinnit → netit |
 |---|---|---|---|---|---|
 | U3 | LEA-M8S | LEA-M8S-0 | RF_GPS:ublox_LEA | LEA-M8S-0-10 | 3(TXD)→GNSS_TXD; 4(RXD)→GNSS_RXD; 6(VCC)→3V3_GNSS; 7(GND)→GND; 10(~{RESET})→GNSS_RESET; 11(V_BCKP)→3V3_GNSS; 13(GND)→GND; 14(GND)→GND; 15(GND)→GND; 16(RF_IN)→GNSS_RF; 17(GND)→GND; 18(VCC_RF)→VCC_RF; 19(V_ANT)→V_ANT; 24(VDD_USB)→GND; 27(EXTINT0)→GNSS_EXTINT; 28(TIMEPULSE)→GNSS_TIMEPULSE _RESET_N: drive low or hi-Z only. SDA/SCL (DDC) unused. USB unused._ |
-| J2 | Conn_Coaxial | SMA ANT | Connector_Coaxial:SMA_Amphenol_901-143_Horizontal | 901-143 | 1(In)→GNSS_RF; 2(Ext)→GND _rear panel; verify edge-mount vs vertical_ |
+| J2 | Conn_Coaxial | UFL GNSS ANT | Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical | KH-IPEX-K501-29 | 1(In)→GNSS_RF; 2(Ext)→GND _u.FL -> SMA bulkhead pigtail (rear panel, always SMA)_ |
 | R5 | R | 10 | Resistor_SMD:R_0402_1005Metric |  | 1→VCC_RF; 2→V_ANT |
 | C12 | C | 10nF | Capacitor_SMD:C_0402_1005Metric |  | 1→V_ANT; 2→GND |
 | C13 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→VCC_RF; 2→GND |
@@ -74,7 +73,7 @@ CTI OSC5A2B02 (5V_OCXO), EFC: AD5693R (I2C1 0x4C, 5V_DAC) -> 2x (4.7k + 10uF) ->
 
 | Viite | Osa | Arvo | Jalanjälki | MPN | Pinnit → netit |
 |---|---|---|---|---|---|
-| X1 | OCXO_OSC5A2B02 | OSC5A2B02 | HamREF:OCXO_OSC5A2B02_EST | OSC5A2B02 | 1(OUT)→OCXO_OUT_RAW; 2(GND)→GND; 3(EFC)→EFC; 5(VCC)→5V_OCXO _used units often salvaged: test before fitting_ |
+| X1 | OCXO_OSC5A2B02 | OSC5A2B02 | HamREF:OCXO_OSC5A2B02_EST | OSC5A2B02 | 1(OUT)→OCXO_PIN; 2(GND)→GND; 3(EFC)→EFC; 5(VCC)→5V_OCXO _used units often salvaged: test before fitting_ |
 | U5 | AD5693RxRM | AD5693R | Package_SO:MSOP-10_3x3mm_P0.5mm | AD5693RBRMZ | 1(VDD)→5V_DAC; 2(VLOGIC)→3V3; 3(~{RESET})→3V3; 4(~{LDAC})→GND; 5(GND)→GND; 6(A0)→GND; 7(SCL)→I2C1_SCL; 8(SDA)→I2C1_SDA; 9(VREF)→DAC_VREF; 10(VOUT)→DAC_OUT _A0=GND -> 0x4C. Set gain x2 (0-5V), clamp code to ~4.0V in firmware._ |
 | C18 | C | 10nF | Capacitor_SMD:C_0402_1005Metric |  | 1→DAC_VREF; 2→GND |
 | C19 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→3V3; 2→GND |
@@ -100,12 +99,12 @@ CTI OSC5A2B02 (5V_OCXO), EFC: AD5693R (I2C1 0x4C, 5V_DAC) -> 2x (4.7k + 10uF) ->
 | U7 | 74AHCT1G125 | 74AHCT1G125 | Package_TO_SOT_SMD:SOT-23-5 | SN74AHCT1G125DBVR | 1→GND; 2→OCXO_OUT_RAW; 3(GND)→GND; 4→REF_BUF; 5(VCC)→5V_OCXO _clean REF OUT path; /OE tied low_ |
 | R15 | R | 47 | Resistor_SMD:R_0402_1005Metric |  | 1→REF_BUF; 2→REF_OUT |
 | C27 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→5V_OCXO; 2→GND |
-| J3 | Conn_Coaxial | BNC REF OUT | Connector_Coaxial:BNC_TEConnectivity_1478035_Horizontal | 1-1478035-0 | 1(In)→REF_OUT; 2(Ext)→GND _rear panel_ |
-| JP3 | Conn_01x03 | JP3 1PPS SRC (1-2 GNSS, 2-3 MCU) | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical |  | 1(Pin_1)→PPS_GNSS; 2(Pin_2)→PPS_SEL; 3(Pin_3)→PPS_MCU |
+| J3 | Conn_Coaxial | UFL REF OUT | Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical | KH-IPEX-K501-29 | 1(In)→REF_OUT; 2(Ext)→GND _u.FL -> SMA or BNC bulkhead pigtail (rear panel)_ |
+| JP3 | Conn_01x03 | JP3 1PPS SRC (1-2 GNSS, 2-3 MCU) | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical_SMD_Pin1Left |  | 1(Pin_1)→PPS_GNSS; 2(Pin_2)→PPS_SEL; 3(Pin_3)→PPS_MCU |
 | U8 | 74LVC1G125 | 74LVC1G125 | Package_TO_SOT_SMD:SOT-23-5 | SN74LVC1G125DBVR | 1→GND; 2→PPS_SEL; 3(GND)→GND; 4→PPS_BUF; 5(VCC)→3V3 |
 | R16 | R | 47 | Resistor_SMD:R_0402_1005Metric |  | 1→PPS_BUF; 2→PPS_OUT |
 | C28 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→3V3; 2→GND |
-| J4 | Conn_Coaxial | BNC 1PPS OUT | Connector_Coaxial:BNC_TEConnectivity_1478035_Horizontal | 1-1478035-0 | 1(In)→PPS_OUT; 2(Ext)→GND _rear panel_ |
+| J4 | Conn_Coaxial | UFL 1PPS OUT | Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical | KH-IPEX-K501-29 | 1(In)→PPS_OUT; 2(Ext)→GND _u.FL -> SMA or BNC bulkhead pigtail (rear panel)_ |
 | U9 | Si5351C-B-GM | Si5351C-B-GM | Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.6x2.6mm | SI5351C-B-GM | 1(XA)→XA_DNP; 2(XB)→XB_DNP; 3(INTR)→SYN_INTR; 4(SCL)→I2C0_SCL; 5(SDA)→I2C0_SDA; 6(CLKIN)→OCXO_10M_3V3; 7(OEB)→AUX_OEB; 10(VDDOB)→3V3_SYN; 11(VDDOA)→3V3_SYN; 13(CLK0)→AUX_CLK0; 14(VDDOD)→3V3_SYN; 18(VDDOC)→3V3_SYN; 20(VDD)→3V3_SYN; 21(GND)→GND _I2C 0x60. XA/XB wired to DNP crystal Y1 only; with CLKIN used they stay open. Verify EP size._ |
 | FB2 | FerriteBead | BLM18PG221SN1D | Inductor_SMD:L_0603_1608Metric | BLM18PG221SN1D | 1→3V3; 2→3V3_SYN |
 | C29 | C | 10uF 10V | Capacitor_SMD:C_0805_2012Metric |  | 1→3V3_SYN; 2→GND |
@@ -118,9 +117,18 @@ CTI OSC5A2B02 (5V_OCXO), EFC: AD5693R (I2C1 0x4C, 5V_DAC) -> 2x (4.7k + 10uF) ->
 | R18 | R | 10k | Resistor_SMD:R_0402_1005Metric |  | 1→SYN_INTR; 2→3V3 |
 | Y1 **DNP** | Crystal_GND24 | 25MHz | Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm |  | 1→XA_DNP; 2→GND; 3(3)→XB_DNP; 4(4)→GND _DNP; footprint for optional 25 MHz crystal (XA/XB would need connecting)_ |
 | R19 | R | 47 | Resistor_SMD:R_0402_1005Metric |  | 1→AUX_CLK0; 2→AUX_OUT |
-| J5 | Conn_Coaxial | BNC AUX OUT | Connector_Coaxial:BNC_TEConnectivity_1478035_Horizontal | 1-1478035-0 | 1(In)→AUX_OUT; 2(Ext)→GND _rear panel; 3.3V CMOS, filter for LNB/Pluto TBD_ |
+| J5 | Conn_Coaxial | UFL AUX OUT | Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical | KH-IPEX-K501-29 | 1(In)→AUX_OUT; 2(Ext)→GND _u.FL -> SMA or BNC bulkhead pigtail (rear panel); 3.3V CMOS, filter for LNB/Pluto TBD_ |
 | TP12 | TestPoint | AUX_OUT | TestPoint:TestPoint_Pad_D1.5mm |  | 1→AUX_OUT |
 | TP13 | TestPoint | PPS_OUT | TestPoint:TestPoint_Pad_D1.5mm |  | 1→PPS_OUT |
+| R23 | R | 0R SQUARE | Resistor_SMD:R_0402_1005Metric |  | 1→OCXO_PIN; 2→OCXO_OUT_RAW _fit for square-wave OCXO only_ |
+| C41 **DNP** | C | 10nF SINE | Capacitor_SMD:C_0402_1005Metric |  | 1→OCXO_PIN; 2→SQ_AC |
+| R24 **DNP** | R | 470 SINE | Resistor_SMD:R_0402_1005Metric |  | 1→SQ_AC; 2→SQ_IN |
+| D3 **DNP** | BAT54S | BAT54S SINE | Package_TO_SOT_SMD:SOT-23 | BAT54S | 1(A)→GND; 2(K)→3V3; 3(COM)→SQ_IN _clamp to GND / 3V3_ |
+| R25 **DNP** | R | 10k SINE | Resistor_SMD:R_0402_1005Metric |  | 1→SQ_IN; 2→3V3 |
+| R26 **DNP** | R | 10k SINE | Resistor_SMD:R_0402_1005Metric |  | 1→SQ_IN; 2→GND |
+| U11 **DNP** | 74LVC1G17 | 74LVC1G17 SINE | Package_TO_SOT_SMD:SOT-23-5 | SN74LVC1G17DBVR | 2→SQ_IN; 3(GND)→GND; 4→SQ_OUT; 5(VCC)→3V3 _sine to square, Schmitt input_ |
+| C42 **DNP** | C | 100nF SINE | Capacitor_SMD:C_0402_1005Metric |  | 1→3V3; 2→GND |
+| R27 **DNP** | R | 0R SINE | Resistor_SMD:R_0402_1005Metric |  | 1→SQ_OUT; 2→OCXO_OUT_RAW |
 
 ## Sivu: MCU_UI
 
@@ -128,24 +136,23 @@ RP2350-Plus (omat symboli ja jalanjälki), I2C0-pullupit, OLED-, enkooderi- ja L
 
 | Viite | Osa | Arvo | Jalanjälki | MPN | Pinnit → netit |
 |---|---|---|---|---|---|
-| A1 | RP2350-Plus | RP2350-Plus | HamREF:RP2350-Plus_Castellated | RP2350-Plus | 1(GP0)→GNSS_RXD; 2(GP1)→GNSS_TXD; 3(GND)→GND; 4(GP2)→I2C1_SDA; 5(GP3)→I2C1_SCL; 6(GP4)→I2C0_SDA; 7(GP5)→I2C0_SCL; 8(GND)→GND; 9(GP6)→PPS_GNSS; 10(GP7)→OCXO_10M_3V3; 11(GP8)→PPS_MCU; 12(GP9)→GNSS_RESET; 13(GND)→GND; 14(GP10)→GNSS_EXTINT; 15(GP11)→ENC_A; 16(GP12)→ENC_B; 17(GP13)→ENC_SW; 18(GND)→GND; 19(GP14)→LED_DATA_3V3; 20(GP15)→AUX_OEB; 21(GP16)→GP16_OCXO_FLT; 22(GP17)→GP17; 23(GND)→GND; 24(GP18)→GP18; 25(GP19)→GP19; 26(GP20)→GP20; 27(GP21)→OCXO_EN; 28(GND)→GND; 29(GP22)→SYN_INTR; 30(RUN)→RUN_MOD; 31(GP26)→ADC_5V; 32(GP27)→ADC_NTC; 33(GND)→GND; 34(GP28)→ADC_EFC; 36(3V3(OUT))→3V3; 38(GND)→GND; 39(VSYS)→VSYS; 40(VBUS)→VBUS_MOD _footprint to be drawn from STEP/drawing; see docs_ |
+| A1 | RP2350-Plus | RP2350-Plus | HamREF:RP2350-Plus_Castellated | RP2350-Plus | 1(GP0)→GNSS_RXD; 2(GP1)→GNSS_TXD; 3(GND)→GND; 4(GP2)→I2C1_SDA; 5(GP3)→I2C1_SCL; 6(GP4)→I2C0_SDA; 7(GP5)→I2C0_SCL; 8(GND)→GND; 9(GP6)→PPS_GNSS; 10(GP7)→OCXO_10M_3V3; 11(GP8)→PPS_MCU; 12(GP9)→GNSS_RESET; 13(GND)→GND; 14(GP10)→GNSS_EXTINT; 15(GP11)→ENC_A; 16(GP12)→ENC_B; 17(GP13)→ENC_SW; 18(GND)→GND; 19(GP14)→LED_DATA_3V3; 20(GP15)→AUX_OEB; 21(GP16)→OCXO_FLT; 22(GP17)→GP17; 23(GND)→GND; 24(GP18)→GP18; 25(GP19)→GP19; 26(GP20)→GP20; 27(GP21)→OCXO_EN; 28(GND)→GND; 29(GP22)→SYN_INTR; 30(RUN)→RUN_MOD; 31(GP26)→ADC_5V; 32(GP27)→ADC_NTC; 33(GND)→GND; 34(GP28)→ADC_EFC; 36(3V3(OUT))→3V3; 38(GND)→GND; 39(VSYS)→VSYS; 40(VBUS)→VBUS_MOD _footprint to be drawn from STEP/drawing; see docs_ |
 | R20 | R | 4.7k | Resistor_SMD:R_0402_1005Metric |  | 1→I2C0_SDA; 2→3V3 |
 | R21 | R | 4.7k | Resistor_SMD:R_0402_1005Metric |  | 1→I2C0_SCL; 2→3V3 |
 | C35 | C | 10uF 10V | Capacitor_SMD:C_0805_2012Metric |  | 1→3V3; 2→GND |
 | C36 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→3V3; 2→GND |
-| J6 | Conn_01x04 | J OLED 0.91in I2C | Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical |  | 1(Pin_1)→GND; 2(Pin_2)→3V3; 3(Pin_3)→I2C0_SCL; 4(Pin_4)→I2C0_SDA |
-| J7 | Conn_01x04 | J ENCODER | Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical |  | 1(Pin_1)→ENC_A; 2(Pin_2)→ENC_B; 3(Pin_3)→ENC_SW; 4(Pin_4)→GND |
+| SW1 | RotaryEncoder_Switch | ENC PEC12R horiz | Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC12R-2x17F-Sxxxx | PEC12R-2220F-S0024 | A(A)→ENC_A; B(B)→ENC_B; C(C)→GND; S1(S1)→ENC_SW; S2(S2)→GND _right-angle encoder on the front edge, shaft through the front panel; hand-soldered_ |
 | C37 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→ENC_A; 2→GND |
 | C38 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→ENC_B; 2→GND |
 | C39 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→ENC_SW; 2→GND |
-| U10 | 74AHCT1G125 | 74AHCT1G125 | Package_TO_SOT_SMD:SOT-23-5 | SN74AHCT1G125DBVR | 1→GND; 2→LED_DATA_3V3; 3(GND)→GND; 4→LED_DATA_BUF; 5(VCC)→5V_MAIN _3V3 -> 5V level shift for WS2812_ |
+| U10 | 74AHCT1G125 | 74AHCT1G125 | Package_TO_SOT_SMD:SOT-23-5 | SN74AHCT1G125DBVR | 1→GND; 2→LED_DATA_3V3; 3(GND)→GND; 4→LED_DATA_BUF; 5(VCC)→5V_MAIN _3V3 -> 5V level shift for the SK6812MINI-E LEDs on the front panel PCB_ |
 | R22 | R | 330 | Resistor_SMD:R_0402_1005Metric |  | 1→LED_DATA_BUF; 2→LED_DATA |
 | C40 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→5V_MAIN; 2→GND |
-| J8 | Conn_01x03 | J LEDS (2x WS2812B) | Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical |  | 1(Pin_1)→5V_MAIN; 2(Pin_2)→LED_DATA; 3(Pin_3)→GND |
-| J9 | Conn_01x02 | J RESET GNSS (short=reset) | Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical |  | 1(Pin_1)→GNSS_RESET; 2(Pin_2)→GND |
-| J10 | Conn_01x02 | J RUN (short=MCU reset) | Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical |  | 1(Pin_1)→RUN_MOD; 2(Pin_2)→GND |
-| J11 | Conn_01x07 | J SPARE GPIO | Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical |  | 1(Pin_1)→GP17; 2(Pin_2)→GP18; 3(Pin_3)→GP19; 4(Pin_4)→GP20; 5(Pin_5)→3V3; 6(Pin_6)→GND; 7(Pin_7)→5V_MAIN |
-| TP14 | TestPoint | GP16_OCXO_FLT | TestPoint:TestPoint_Pad_D1.5mm |  | 1→GP16_OCXO_FLT |
+| J6 | Conn_01x06 | J FRONT PANEL | HamREF:FrontPanel_EdgePads_1x06_P3.3mm |  | 1(Pin_1)→3V3; 2(Pin_2)→I2C0_SCL; 3(Pin_3)→I2C0_SDA; 4(Pin_4)→LED_DATA; 5(Pin_5)→5V_MAIN; 6(Pin_6)→GND _edge solder pads to the front panel PCB (OLED glass + 2x SK6812MINI-E)_ |
+| J7 | Conn_01x02 | J RESET GNSS (short=reset) | Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left |  | 1(Pin_1)→GNSS_RESET; 2(Pin_2)→GND |
+| J8 | Conn_01x02 | J RUN (short=MCU reset) | Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left |  | 1(Pin_1)→RUN_MOD; 2(Pin_2)→GND |
+| J9 | Conn_01x07 | J SPARE GPIO | Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical |  | 1(Pin_1)→GP17; 2(Pin_2)→GP18; 3(Pin_3)→GP19; 4(Pin_4)→GP20; 5(Pin_5)→3V3; 6(Pin_6)→GND; 7(Pin_7)→5V_MAIN |
+| TP14 | TestPoint | OCXO_FLT | TestPoint:TestPoint_Pad_D1.5mm |  | 1→OCXO_FLT |
 
 ## Avoimet kohdat (v0.1 → layout)
 

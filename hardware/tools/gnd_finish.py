@@ -4,7 +4,8 @@ Usage: gnd_finish.py <in.kicad_pcb> <out.kicad_pcb>"""
 import sys, math, pcbnew
 from pcbnew import FromMM as mm, VECTOR2I
 OX, OY, BW, BH = 50.0, 40.0, 100.0, 80.0
-CORNER_R, SIDE = 1.5, 1.0
+CORNER_R, SIDE = 1.5, 2.3          # SIDE: tinned card-guide strip width
+FENCE_X = 2.8                      # side fence just inside the strip (vias under mask)
 FENCE_INSET, FENCE_PITCH, STITCH_PITCH = 1.0, 3.0, 6.0
 VIA_D, VIA_DRILL = 0.6, 0.3
 b = pcbnew.LoadBoard(sys.argv[1])
@@ -17,7 +18,7 @@ _gone = []
 for z in list(b.Zones()):
     if z.GetIsRuleArea():
         bb = z.GetBoundingBox()
-        if bb.GetWidth() < mm(3) and bb.GetHeight() > mm(50): b.Remove(z); _gone.append(z)
+        if bb.GetWidth() < mm(5) and bb.GetHeight() > mm(50): b.Remove(z); _gone.append(z)
     elif z.GetZoneName() == 'SIDE_STRIP': b.Remove(z); _gone.append(z)
 for d in list(b.GetDrawings()):
     if d.GetLayer() in (pcbnew.F_Mask, pcbnew.B_Mask): b.Remove(d); _gone.append(d)
@@ -68,7 +69,8 @@ filler = pcbnew.ZONE_FILLER(b); filler.Fill(b.Zones())
 vias = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
 pads = [(p, fp) for fp in b.GetFootprints() for p in fp.Pads()]
 tracks = [t for t in b.GetTracks()]
-noviaz = [z for z in b.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowVias()]
+noviaz = [z for z in b.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowVias()] + \
+         [z for fp in b.GetFootprints() for z in fp.Zones() if z.GetIsRuleArea() and z.GetDoNotAllowVias()]   # footprint keepouts (u.FL, encoder shell)
 gnd_pours = {L: [z for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetname() == 'GND' and z.GetLayer() == L] for L in (pcbnew.F_Cu, pcbnew.B_Cu)}
 def _bb(bb): return (bb.GetLeft()/1e6 - OX, bb.GetTop()/1e6 - OY, bb.GetRight()/1e6 - OX, bb.GetBottom()/1e6 - OY)
 silk_boxes = []
@@ -104,7 +106,7 @@ def add(x, y):
     v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu); b.Add(v); vias.append(v); tracks.append(v)
 nfence = nskip = 0
 pts = []
-SV = SIDE * 0.7                       # side vias sit in the groove strip
+SV = FENCE_X                          # side vias just inside the tinned strip
 n = int((BW - 5.0) / FENCE_PITCH)
 for i in range(n + 1):                # top/bottom edges
     t = 2.5 + i * (BW - 5.0) / n

@@ -18,7 +18,10 @@ FP = dict(
  h2='Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical', h3='Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical',
  h4='Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical', h5='Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical',
  h7='Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical',
- sma_c='Connector_Coaxial:SMA_Amphenol_901-143_Horizontal', bnc='Connector_Coaxial:BNC_TEConnectivity_1478035_Horizontal',
+ s2='Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left',   # SMD jumpers: staggered gull-wing pads, JLC places them
+ s3='Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical_SMD_Pin1Left',
+ ufl='Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical', enc='Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC12R-2x17F-Sxxxx',
+ fpads='HamREF:FrontPanel_EdgePads_1x06_P3.3mm',
  lea='RF_GPS:ublox_LEA', qfn20='Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.6x2.6mm', msop10='Package_SO:MSOP-10_3x3mm_P0.5mm',
  xtal='Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', ocxo='HamREF:OCXO_OSC5A2B02_EST',
 )
@@ -53,8 +56,8 @@ P = S('Power','power.kicad_sch', 30, 120)
 P.text('POWER: 5V_USB (VBUS) / 5V_EXT -> JP1 -> 5V_MAIN -> TVS, OCXO switch, 3V3_GNSS LDO, ferrite-filtered 5V_DAC', 30, 20, 2.5)
 P.text('JP1: 1-2 = USB power, 2-3 = external 5V. Module VSYS fed from 5V_MAIN through Schottky (D2). VBUS pad is direct USB VBUS.', 30, 28, 1.6)
 P.HDR(2, ['5V_EXT','GND'], '5V_EXT', 'h2')
-P.add(ref('F'),'Device','Polyfuse','1.1A hold',{'1':'VBUS_MOD','2':'5V_USB'},FP['fuse'],mpn='MF-MSMF110/16X-2',mfr='Bourns',note='verify package/footprint')
-P.HDR(3, ['5V_USB','5V_MAIN','5V_EXT'], 'JP1 PWR SEL', 'h3', rf='JP')
+P.add(ref('F'),'Device','Polyfuse','1.1A hold',{'1':'VBUS_MOD','2':'5V_USB'},FP['fuse'],mpn='MF-MSMF110/16-2',mfr='Bourns',note='verify package/footprint')
+P.HDR(3, ['5V_USB','5V_MAIN','5V_EXT'], 'JP1 PWR SEL', 's3', rf='JP')
 P.add(ref('D'),'Device','D_TVS','SMBJ5.0A',{'1':'5V_MAIN','2':'GND'},FP['smb'],mpn='SMBJ5.0A',note='unidirectional: cathode (pad 1) to 5V_MAIN')
 P.add(ref('D'),'Device','D_Schottky','SS14',{'1':'VSYS','2':'5V_MAIN'},FP['sma'],mpn='SS14',note='cathode to module VSYS')
 P.CP('100uF 10V','5V_MAIN','GND'); P.C('10uF 10V','5V_MAIN','GND','c8')
@@ -62,7 +65,7 @@ P.CP('100uF 10V','5V_MAIN','GND'); P.C('10uF 10V','5V_MAIN','GND','c8')
 P.add(ref('U'),'Power_Management','TPS2065CDBV','TPS2065C',{'1':'5V_OCXO','3':'OCXO_FLT','4':'OCXO_EN','5':'5V_MAIN'},FP['sot5'],mpn='TPS2065CDBVR',mfr='TI',note='fixed ~1A limit, active-high EN, soft start')
 TPS = P.last
 P.R('100k','OCXO_EN','GND',near=TPS); P.R('100k','OCXO_FLT','3V3',near=TPS)
-P.HDR(2, ['OCXO_EN','5V_MAIN'], 'JP2 OCXO FORCE-ON', 'h2', rf='JP')
+CNT['JP'] += 1   # JP2 (OCXO force-on: 5 V straight onto GP21) removed 2026-12-22; the number stays unused so JP3 keeps its name
 P.set(TPS); P.C('10uF 10V','5V_OCXO','GND','c8'); P.C('100nF','5V_OCXO','GND'); P.CP('100uF 10V','5V_OCXO','GND')
 # 3V3_GNSS LDO
 P.add(ref('U'),'Regulator_Linear','LP5907MFX-3.3','LP5907-3.3',{'1':'5V_MAIN','3':'5V_MAIN','5':'3V3_GNSS'},FP['sot5'],nc=('4',),mpn='LP5907MFX-3.3/NOPB',mfr='TI')
@@ -77,13 +80,13 @@ for n in ['5V_MAIN','5V_OCXO','3V3_GNSS','3V3','5V_DAC','GND']: P.TP(n)
 # ===================== GNSS =====================
 N = S('GNSS','gnss.kicad_sch', 150, 40)
 N.text('GNSS: u-blox LEA-M8S on 3V3_GNSS. UART to MCU, TIMEPULSE -> 74LVC1G17 -> GP6. USB not used (VDD_USB=GND).', 30, 20, 2.5)
-N.text('ANT bias: VCC_RF -> 10R -> V_ANT, 10nF at V_ANT (HIM). RF_IN straight to SMA, 50ohm trace.', 30, 28, 1.6)
+N.text('ANT bias: VCC_RF -> 10R -> V_ANT, 10nF at V_ANT (HIM). RF_IN straight to u.FL (short 50ohm trace); u.FL-SMA pigtail to the rear panel.', 30, 28, 1.6)
 N.add(ref('U'),'RF_GPS','LEA-M8S','LEA-M8S-0',
   pins={'3':'GNSS_TXD','4':'GNSS_RXD','6':'3V3_GNSS','10':'GNSS_RESET','11':'3V3_GNSS','16':'GNSS_RF','18':'VCC_RF','19':'V_ANT','24':'GND','27':'GNSS_EXTINT','28':'GNSS_TIMEPULSE'},
   nc=('1','2','5','8','9','12','20','21','22','23','25','26'), fp=FP['lea'], xy=(60,100), mpn='LEA-M8S-0-10', mfr='u-blox',
   note='RESET_N: drive low or hi-Z only. SDA/SCL (DDC) unused. USB unused.')
 LEA = N.last
-N.add(ref('J'),'Connector','Conn_Coaxial','SMA ANT',{'1':'GNSS_RF','2':'GND'},FP['sma_c'],xy=(120,60),mpn='901-143',mfr='Amphenol',note='rear panel; verify edge-mount vs vertical')
+N.add(ref('J'),'Connector','Conn_Coaxial','UFL GNSS ANT',{'1':'GNSS_RF','2':'GND'},FP['ufl'],xy=(120,60),mfr='Kinghelm',mpn='KH-IPEX-K501-29',note='u.FL -> SMA bulkhead pigtail (rear panel, always SMA)')
 N.set(LEA); N.R('10','VCC_RF','V_ANT'); N.C('10nF','V_ANT','GND'); N.C('100nF','VCC_RF','GND')
 N.C('4.7uF','3V3_GNSS','GND','c6'); N.C('100nF','3V3_GNSS','GND'); N.C('100nF','3V3_GNSS','GND')
 N.add(ref('U'),'74xGxx','74LVC1G17','74LVC1G17',{'2':'GNSS_TIMEPULSE','4':'PPS_GNSS','5':'3V3'},FP['sot5'],nc=('1',),mpn='SN74LVC1G17DBVR',mfr='TI')
@@ -93,9 +96,9 @@ N.R('100k','GNSS_EXTINT','GND', note='keeps EXTINT0 low at boot (MCU GP10 drives
 
 # ===================== CLOCK =====================
 K = S('Clock','clock.kicad_sch', 30, 160)
-K.text('CLOCK: OCXO + EFC DAC, 10MHz buffers, 1PPS OUT mux, Si5351C AUX synth (CLKIN = OCXO). I2C1: DAC 0x4C. I2C0: Si5351 0x60 + OLED 0x3C.', 30, 14, 2.2)
+K.text('CLOCK: OCXO + EFC DAC, 10MHz buffers, 1PPS OUT mux, Si5351C AUX synth (CLKIN = OCXO). I2C1: DAC 0x4C. I2C0: Si5351 0x60 + OLED 0x3C (front panel).', 30, 14, 2.2)
 K.text('OCXO pin geometry unverified: placeholder 1x5 header, pad N = OCXO pin N (datasheet bottom view). Verify before layout.', 30, 22, 1.6)
-K.add(ref('X'),'HamREF','OCXO_OSC5A2B02','OSC5A2B02',pins={'1':'OCXO_OUT_RAW','5':'5V_OCXO','2':'GND','3':'EFC'},nc=('4',),fp=FP['ocxo'],xy=(40,60),mfr='CTI',mpn='OSC5A2B02',note='used units often salvaged: test before fitting')
+K.add(ref('X'),'HamREF','OCXO_OSC5A2B02','OSC5A2B02',pins={'1':'OCXO_PIN','5':'5V_OCXO','2':'GND','3':'EFC'},nc=('4',),fp=FP['ocxo'],xy=(40,60),mfr='CTI',mpn='OSC5A2B02',note='used units often salvaged: test before fitting')
 OCXO = K.last
 # DAC
 K.add(ref('U'),'Analog_DAC','AD5693RxRM','AD5693R',pins={'1':'5V_DAC','2':'3V3','3':'3V3','4':'GND','5':'GND','6':'GND','7':'I2C1_SCL','8':'I2C1_SDA','9':'DAC_VREF','10':'DAC_OUT'},fp=FP['msop10'],xy=(110,60),mfr='ADI',mpn='AD5693RBRMZ',note='A0=GND -> 0x4C. Set gain x2 (0-5V), clamp code to ~4.0V in firmware.')
@@ -117,12 +120,12 @@ K.R('33','OCXO_10M_BUF','OCXO_10M_3V3'); K.C('100nF','3V3','GND')
 # REF OUT buffer (5V_OCXO domain)
 K.add(ref('U'),'74xGxx','74AHCT1G125','74AHCT1G125',{'1':'GND','2':'OCXO_OUT_RAW','4':'REF_BUF','5':'5V_OCXO'},FP['sot5'],mpn='SN74AHCT1G125DBVR',mfr='TI',note='clean REF OUT path; /OE tied low')
 K.R('47','REF_BUF','REF_OUT'); K.C('100nF','5V_OCXO','GND')
-K.add(ref('J'),'Connector','Conn_Coaxial','BNC REF OUT',{'1':'REF_OUT','2':'GND'},FP['bnc'],mfr='TE Connectivity',mpn='1-1478035-0',note='rear panel')
+K.add(ref('J'),'Connector','Conn_Coaxial','UFL REF OUT',{'1':'REF_OUT','2':'GND'},FP['ufl'],mfr='Kinghelm',mpn='KH-IPEX-K501-29',note='u.FL -> SMA or BNC bulkhead pigtail (rear panel)')
 # 1PPS OUT
-K.HDR(3, ['PPS_GNSS','PPS_SEL','PPS_MCU'], 'JP3 1PPS SRC (1-2 GNSS, 2-3 MCU)', 'h3', rf='JP')
+K.HDR(3, ['PPS_GNSS','PPS_SEL','PPS_MCU'], 'JP3 1PPS SRC (1-2 GNSS, 2-3 MCU)', 's3', rf='JP')
 K.add(ref('U'),'74xGxx','74LVC1G125','74LVC1G125',{'1':'GND','2':'PPS_SEL','4':'PPS_BUF','5':'3V3'},FP['sot5'],mpn='SN74LVC1G125DBVR',mfr='TI')
 K.R('47','PPS_BUF','PPS_OUT'); K.C('100nF','3V3','GND')
-K.add(ref('J'),'Connector','Conn_Coaxial','BNC 1PPS OUT',{'1':'PPS_OUT','2':'GND'},FP['bnc'],mfr='TE Connectivity',mpn='1-1478035-0',note='rear panel')
+K.add(ref('J'),'Connector','Conn_Coaxial','UFL 1PPS OUT',{'1':'PPS_OUT','2':'GND'},FP['ufl'],mfr='Kinghelm',mpn='KH-IPEX-K501-29',note='u.FL -> SMA or BNC bulkhead pigtail (rear panel)')
 # Si5351C
 K.add(ref('U'),'Oscillator','Si5351C-B-GM','Si5351C-B-GM',
   pins={'1':'XA_DNP','2':'XB_DNP','3':'SYN_INTR','4':'I2C0_SCL','5':'I2C0_SDA','6':'OCXO_10M_3V3','7':'AUX_OEB','10':'3V3_SYN','11':'3V3_SYN','13':'AUX_CLK0','14':'3V3_SYN','18':'3V3_SYN','20':'3V3_SYN','21':'GND'},
@@ -133,29 +136,42 @@ K.R('10k','AUX_OEB','3V3', note='outputs disabled at boot')
 K.R('10k','SYN_INTR','3V3')
 K.add(ref('Y'),'Device','Crystal_GND24','25MHz',{'1':'XA_DNP','2':'GND','3':'XB_DNP','4':'GND'},FP['xtal'],dnp=True,note='DNP; footprint for optional 25 MHz crystal (XA/XB would need connecting)')
 K.R('47','AUX_CLK0','AUX_OUT')
-K.add(ref('J'),'Connector','Conn_Coaxial','BNC AUX OUT',{'1':'AUX_OUT','2':'GND'},FP['bnc'],mfr='TE Connectivity',mpn='1-1478035-0',note='rear panel; 3.3V CMOS, filter for LNB/Pluto TBD')
+K.add(ref('J'),'Connector','Conn_Coaxial','UFL AUX OUT',{'1':'AUX_OUT','2':'GND'},FP['ufl'],mfr='Kinghelm',mpn='KH-IPEX-K501-29',note='u.FL -> SMA or BNC bulkhead pigtail (rear panel); 3.3V CMOS, filter for LNB/Pluto TBD')
 K.TP('AUX_OUT'); K.TP('PPS_OUT')
 
 # ===================== MCU & UI =====================
 M = S('MCU_UI','mcu_ui.kicad_sch', 200, 40)
 M.text('MCU + UI: Waveshare RP2350-Plus module soldered via castellated pads. GPIO map = docs v0.9 (GP16 = OCXO_FLT).', 30, 14, 2.5)
+M.text('Front panel PCB via edge pads J6: 0.91in OLED glass (SSD1315, FPC soldered to the panel) + 2x SK6812MINI-E. Encoder SW1 on the front edge.', 30, 22, 1.6)
 M.add(ref('A'),'HamREF','RP2350-Plus','RP2350-Plus',
   pins={'1':'GNSS_RXD','2':'GNSS_TXD','4':'I2C1_SDA','5':'I2C1_SCL','6':'I2C0_SDA','7':'I2C0_SCL','9':'PPS_GNSS','10':'OCXO_10M_3V3','11':'PPS_MCU','12':'GNSS_RESET',
-        '14':'GNSS_EXTINT','15':'ENC_A','16':'ENC_B','17':'ENC_SW','19':'LED_DATA_3V3','20':'AUX_OEB','21':'GP16_OCXO_FLT','27':'OCXO_EN','29':'SYN_INTR','30':'RUN_MOD',
+        '14':'GNSS_EXTINT','15':'ENC_A','16':'ENC_B','17':'ENC_SW','19':'LED_DATA_3V3','20':'AUX_OEB','21':'OCXO_FLT','27':'OCXO_EN','29':'SYN_INTR','30':'RUN_MOD',
         '31':'ADC_5V','32':'ADC_NTC','34':'ADC_EFC','36':'3V3','39':'VSYS','40':'VBUS_MOD','22':'GP17','24':'GP18','25':'GP19','26':'GP20'},
   nc=('35','37'),fp='HamREF:RP2350-Plus_Castellated',xy=(80,110),mfr='Waveshare',mpn='RP2350-Plus',note='footprint to be drawn from STEP/drawing; see docs')
 M.R('4.7k','I2C0_SDA','3V3'); M.R('4.7k','I2C0_SCL','3V3')
 M.C('10uF 10V','3V3','GND','c8'); M.C('100nF','3V3','GND')
-M.HDR(4, ['GND','3V3','I2C0_SCL','I2C0_SDA'], 'J OLED 0.91in I2C', 'h4')
-M.HDR(4, ['ENC_A','ENC_B','ENC_SW','GND'], 'J ENCODER', 'h4')
+M.add(ref('SW'),'Device','RotaryEncoder_Switch','ENC PEC12R horiz',{'A':'ENC_A','B':'ENC_B','C':'GND','S1':'ENC_SW','S2':'GND'},FP['enc'],mfr='Bourns',mpn='PEC12R-2220F-S0024',note='right-angle encoder on the front edge, shaft through the front panel; hand-soldered')
 for n in ('ENC_A','ENC_B','ENC_SW'): M.C('100nF',n,'GND')
-M.add(ref('U'),'74xGxx','74AHCT1G125','74AHCT1G125',{'1':'GND','2':'LED_DATA_3V3','4':'LED_DATA_BUF','5':'5V_MAIN'},FP['sot5'],mpn='SN74AHCT1G125DBVR',mfr='TI',note='3V3 -> 5V level shift for WS2812')
+M.add(ref('U'),'74xGxx','74AHCT1G125','74AHCT1G125',{'1':'GND','2':'LED_DATA_3V3','4':'LED_DATA_BUF','5':'5V_MAIN'},FP['sot5'],mpn='SN74AHCT1G125DBVR',mfr='TI',note='3V3 -> 5V level shift for the SK6812MINI-E LEDs on the front panel PCB')
 M.R('330','LED_DATA_BUF','LED_DATA'); M.C('100nF','5V_MAIN','GND')
-M.HDR(3, ['5V_MAIN','LED_DATA','GND'], 'J LEDS (2x WS2812B)', 'h3')
-M.HDR(2, ['GNSS_RESET','GND'], 'J RESET GNSS (short=reset)', 'h2')
-M.HDR(2, ['RUN_MOD','GND'], 'J RUN (short=MCU reset)', 'h2')
+M.HDR(6, ['3V3','I2C0_SCL','I2C0_SDA','LED_DATA','5V_MAIN','GND'], 'J FRONT PANEL', 'fpads', note='edge solder pads to the front panel PCB (OLED glass + 2x SK6812MINI-E)')
+M.HDR(2, ['GNSS_RESET','GND'], 'J RESET GNSS (short=reset)', 's2')
+M.HDR(2, ['RUN_MOD','GND'], 'J RUN (short=MCU reset)', 's2')
 M.HDR(7, ['GP17','GP18','GP19','GP20','3V3','GND','5V_MAIN'], 'J SPARE GPIO', 'h7')
-M.TP('GP16_OCXO_FLT')
+M.TP('OCXO_FLT')
+
+# ===== OCXO output waveform option (kept last so existing reference numbers do not change) =====
+# Square (HCMOS) OCXO, default: fit the 0R bypass only. Sine OCXO: remove the bypass, fit everything else.
+K.text('OCXO OUTPUT OPTION. SQUARE (default): fit 0R OCXO_PIN->OCXO_OUT_RAW only. SINE: leave that 0R out, fit AC coupling, bias, clamp, Schmitt buffer and output 0R.', 30, 30, 1.6)
+K.set(OCXO)
+K.R('0R SQUARE','OCXO_PIN','OCXO_OUT_RAW', note='fit for square-wave OCXO only')
+K.C('10nF SINE','OCXO_PIN','SQ_AC', dnp=True)
+K.R('470 SINE','SQ_AC','SQ_IN', dnp=True)
+K.add(ref('D'),'Diode','BAT54S','BAT54S SINE',{'1':'GND','2':'3V3','3':'SQ_IN'},'Package_TO_SOT_SMD:SOT-23',dnp=True,mpn='BAT54S',note='clamp to GND / 3V3')
+K.R('10k SINE','SQ_IN','3V3', dnp=True); K.R('10k SINE','SQ_IN','GND', dnp=True)
+K.add(ref('U'),'74xGxx','74LVC1G17','74LVC1G17 SINE',{'2':'SQ_IN','4':'SQ_OUT','5':'3V3'},FP['sot5'],nc=('1',),dnp=True,mpn='SN74LVC1G17DBVR',mfr='TI',note='sine to square, Schmitt input')
+K.C('100nF SINE','3V3','GND', dnp=True)
+K.R('0R SINE','SQ_OUT','OCXO_OUT_RAW', dnp=True)
 
 g.write()
 import shutil
