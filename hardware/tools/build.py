@@ -135,7 +135,7 @@ for _ in range(5): K.C('100nF','3V3_SYN','GND')
 K.R('10k','AUX_OEB','3V3', note='outputs disabled at boot')
 K.R('10k','SYN_INTR','3V3')
 K.add(ref('Y'),'Device','Crystal_GND24','25MHz',{'1':'XA_DNP','2':'GND','3':'XB_DNP','4':'GND'},FP['xtal'],dnp=True,note='DNP; footprint for optional 25 MHz crystal (XA/XB would need connecting)')
-K.R('47','AUX_CLK0','AUX_OUT')
+K.R('0R','AUX_CLK0','AUX_OUT', note='Si5351C output is already 50 ohm (datasheet 7.6: R = 0); place for a series resistor if EMI requires')
 K.add(ref('J'),'Connector','Conn_Coaxial','UFL AUX OUT',{'1':'AUX_OUT','2':'GND'},FP['ufl'],mfr='Kinghelm',mpn='KH-IPEX-K501-29',note='u.FL -> SMA or BNC bulkhead pigtail (rear panel); 3.3V CMOS, filter for LNB/Pluto TBD')
 K.TP('AUX_OUT'); K.TP('PPS_OUT')
 

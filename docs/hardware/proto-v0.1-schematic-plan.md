@@ -121,7 +121,7 @@ CTI OSC5A2B02 (5V_OCXO), EFC: AD5693R (I2C1 0x4C, 5V_DAC) -> 2x (4.7k + 10uF) ->
 | R17 | R | 10k | Resistor_SMD:R_0402_1005Metric |  | 1→AUX_OEB; 2→3V3 _outputs disabled at boot_ |
 | R18 | R | 10k | Resistor_SMD:R_0402_1005Metric |  | 1→SYN_INTR; 2→3V3 |
 | Y1 **DNP** | Crystal_GND24 | 25MHz | Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm |  | 1→XA_DNP; 2→GND; 3(3)→XB_DNP; 4(4)→GND _DNP; footprint for optional 25 MHz crystal (XA/XB would need connecting)_ |
-| R19 | R | 47 | Resistor_SMD:R_0402_1005Metric |  | 1→AUX_CLK0; 2→AUX_OUT |
+| R19 | R | 0R | Resistor_SMD:R_0402_1005Metric |  | 1→AUX_CLK0; 2→AUX_OUT _Si5351C output is already 50 ohm (datasheet 7.6: R = 0); place for a series resistor if EMI requires_ |
 | J5 | Conn_Coaxial | UFL AUX OUT | Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical | KH-IPEX-K501-29 | 1(In)→AUX_OUT; 2(Ext)→GND _u.FL -> SMA or BNC bulkhead pigtail (rear panel); 3.3V CMOS, filter for LNB/Pluto TBD_ |
 | TP12 | TestPoint | AUX_OUT | TestPoint:TestPoint_Pad_D1.5mm |  | 1→AUX_OUT |
 | TP13 | TestPoint | PPS_OUT | TestPoint:TestPoint_Pad_D1.5mm |  | 1→PPS_OUT |

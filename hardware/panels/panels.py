@@ -104,14 +104,14 @@ class Panel:
             sh = pcbnew.PCB_SHAPE(self.b); sh.SetShape(pcbnew.SHAPE_T_POLY); sh.SetFilled(True)
             sh.SetLayer(pcbnew.F_SilkS); sh.SetWidth(0); sh.SetPolyShape(ps); self.b.Add(sh)
         return w * lg['h'] / lg['w']
-    def common(self):
+    def common(self, skip=()):
         self.outline()
         for i, (x, y, d) in enumerate(SCREW_HOLES, 1): self.pth_gnd('S%d' % i, x, y, d, SCREW_PAD)
         n = int((PW - 6) // 7)                    # GND stitching vias along the long edges (join the F and B pours)
         for i in range(n + 1):
             x = 3.0 + i * (PW - 6) / n
             for y in (1.6, PH - 1.6):
-                if all(math.hypot(x - sx, y - sy) > 5.0 for sx, sy, _ in SCREW_HOLES): self.via(x, y)
+                if all(math.hypot(x - sx, y - sy) > 5.0 for sx, sy, _ in SCREW_HOLES) and all(math.hypot(x - sx, y - sy) > 2.0 for sx, sy in skip): self.via(x, y)
     def pours(self, layers=(pcbnew.F_Cu, pcbnew.B_Cu)):
         for lay in layers:
             z = pcbnew.ZONE(self.b); z.SetLayer(lay); z.SetNet(self.net('GND')); o = z.Outline(); o.NewOutline()
@@ -300,16 +300,17 @@ def perforate(p, ref, x, y, d, flat, hole=0.7, pitch=1.25):
 SMA_D, SMA_FLAT = 6.5, 6.1     # SMA bulkhead D hole (datasheet min 6.35 / 5.97) - same as the splitter
 BNC_D, BNC_FLAT = 9.7, 9.0     # BNC bulkhead D hole, 3/8-32 UNEF thread (typ. 9.6-9.8 / 8.9-9.1): CHECK against the chosen pigtail
 def rear():
-    p = Panel('rear'); p.common()
+    p = Panel('rear'); p.common(skip=[(38.5, PH - 1.6)])      # no stitching via under the AUX text
     rx = lambda bx: X0 + BOARD_W - bx          # main-board x -> panel x (rear, seen from behind)
     SY = 10.0                                  # connector axis: z = 16 mm (7.4 mm above the main PCB)
-    p.text('GNSS ANT', rx(14.0), 20.6, 1.4); p.text('3.3V DC', rx(14.0), 23.2, 1.1)   # antenna bias from LEA-M8S VCC_RF through 10 ohm (R5): no 5 V antennas
+    p.text('GNSS ANT', rx(14.0), 20.6, 1.4); p.text('3.3V DC', rx(14.0), 22.7, 1.0)   # antenna bias from LEA-M8S VCC_RF through 10 ohm (R5): no 5 V antennas
     dcut(p, rx(14.0), SY, SMA_D, SMA_FLAT)
     nperf = 0
-    for bx, lab in ((30.0, '10MHz'), (47.0, '1PPS'), (64.0, 'AUX')):
+    for bx, lab in ((30.0, '10MHz'), (47.0, '1PPS'), (64.0, 'AUX RF out')):
         x = rx(bx); dcut(p, x, SY, SMA_D, SMA_FLAT)
         nperf += perforate(p, 'P%d' % int(bx), x, SY, BNC_D, BNC_FLAT)
         p.text(lab, x, 20.6, 1.4)
+    p.text('2.5kHz-200MHz', rx(64.0), 22.7, 1.0); p.text('3.3V CMOS', rx(64.0), 24.3, 1.0)   # Si5351C CLK0; open-circuit level
     # USB-C (RP2350-Plus module): receptacle centre about 2.2 mm above the main PCB (module 1.0 mm + 1.17 mm, Waveshare STEP)
     UX, UY = rx(82.0), zy(PCB_TOP_Z + 2.17)
     p.rrect(UX, UY, 12.6, 7.0, 2.0)            # room for the plug overmould (USB-C spec max 12.35 x 6.5 mm): the receptacle face is 2.3 mm behind the outer surface

@@ -19,7 +19,7 @@ The proto-1 board (rev B) has four **u.FL** connectors: GNSS antenna input, REF 
 
 HamREF provides two things a well-equipped station needs and usually has to buy separately:
 
-- A **10 MHz reference output** (SMA or BNC, 50 Ω) to lock transceivers, synthesizers, and test equipment, plus a **programmable AUX output** for other frequencies (e.g. 25 MHz, 27 MHz for satellite LNBs, 40 MHz for a Pluto SDR, or an arbitrary frequency).
+- A **10 MHz reference output** (SMA or BNC, 50 Ω) to lock transceivers, synthesizers, and test equipment, plus a **programmable AUX RF output** (2.5 kHz to 200 MHz, 3.3 V CMOS square wave) for other frequencies (e.g. 25 MHz, 27 MHz for satellite LNBs, 40 MHz for a Pluto SDR, or an arbitrary frequency).
 - A **1 PPS timing output** which can be used to lock and synck devices to the world-standard one pulse per second.
 - A **precision time source for the shack computer**, disciplined by GNSS, accurate enough for FT8 and other digital modes.
 

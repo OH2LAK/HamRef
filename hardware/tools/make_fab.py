@@ -26,7 +26,7 @@ b = pcbnew.LoadBoard(PCB); fps = {f.GetReference(): f for f in b.GetFootprints()
 # LCSC numbers checked against the JLC/LCSC parts list (jlcsearch) on 2026-12-21
 LCSC = {('10', 'R_0402_1005Metric'): 'C25077', ('33', 'R_0402_1005Metric'): 'C25105', ('47', 'R_0402_1005Metric'): 'C25118',
         ('330', 'R_0402_1005Metric'): 'C25104', ('4.7k', 'R_0402_1005Metric'): 'C25900', ('100k', 'R_0402_1005Metric'): 'C25741', ('560', 'R_0402_1005Metric'): 'C25126', ('TLV9001', 'SOT-23-5'): 'C398363',
-        ('10k', 'R_0402_1005Metric'): 'C25744', ('470k', 'R_0402_1005Metric'): 'C25790', ('0R SQUARE', 'R_0402_1005Metric'): 'C17168',
+        ('10k', 'R_0402_1005Metric'): 'C25744', ('470k', 'R_0402_1005Metric'): 'C25790', ('0R SQUARE', 'R_0402_1005Metric'): 'C17168', ('0R', 'R_0402_1005Metric'): 'C17168',
         ('100nF', 'C_0402_1005Metric'): 'C1525', ('10nF', 'C_0402_1005Metric'): 'C15195', ('10uF 10V', 'C_0805_2012Metric'): 'C15850',
         ('1uF', 'C_0603_1608Metric'): 'C15849', ('4.7uF', 'C_0603_1608Metric'): 'C19666',
         ('SMBJ5.0A', 'D_SMB'): 'C151912', ('SS14', 'D_SMA'): 'C2480', ('1.1A hold', 'Fuse_1812_4532Metric'): 'C210834',

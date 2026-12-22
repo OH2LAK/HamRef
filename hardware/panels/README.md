@@ -27,7 +27,7 @@ the HamREF-splitter panels.
 | Connector | Panel x (mm) | Hole |
 |---|---|---|
 | USB-C (RP2350-Plus module) | 20.5 | 12.6 x 7.0 mm R2 cut-out for the plug overmould (the receptacle face is about 2.3 mm behind the outer surface). Centre 10.8 mm above the case bottom (module 1.0 mm + receptacle centre 1.17 mm, from the Waveshare STEP model). |
-| AUX OUT | 38.5 | SMA D hole milled, BNC break-out ring |
+| AUX RF out / 2.5kHz-200MHz / 3.3V CMOS | 38.5 | SMA D hole milled, BNC break-out ring. 3.3 V is the open-circuit level; into 50 ohm about 1.65 Vpp, fundamental about +10 dBm (Si5351C 50 ohm output impedance, R19 = 0 ohm), calculated, to be measured on the prototype |
 | 1PPS OUT | 55.5 | SMA D hole milled, BNC break-out ring |
 | 10 MHz REF OUT | 72.5 | SMA D hole milled, BNC break-out ring |
 | GNSS ANT / 3.3V DC | 88.5 | SMA D hole only; the connector carries 3.3 V antenna bias |

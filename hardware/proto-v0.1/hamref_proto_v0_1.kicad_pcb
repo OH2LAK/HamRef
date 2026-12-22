@@ -1100,7 +1100,7 @@
         (effects (font (size 0.8 0.8) (thickness 0.15)))
       (tstamp 0dcad164-04b4-4661-b4c0-852547791168)
     )
-    (fp_text value "47" (at 0 1.17 90) (layer "F.Fab") hide
+    (fp_text value "0R" (at 0 1.17 90) (layer "F.Fab") hide
         (effects (font (size 1 1) (thickness 0.15)))
       (tstamp 8d2f2aba-0337-4491-950c-0f3b7d0544e1)
     )
