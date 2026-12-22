@@ -218,6 +218,12 @@ def route(p, name):
         else: seen.add(k)
     shutil.rmtree(T)
 
+def card_line(p):
+    """inside silk: top surface of the main PCB (z = 8.6 mm), broken at the J6 pads; the name sits below it, behind the card edge"""
+    y = zy(PCB_TOP_Z); fx0, fx1 = 62.2, 82.5        # clear of the six solder pads (x 62.9 ... 81.8)
+    for x0, x1 in ((6.0, fx0), (fx1, PW - 6.0)): p.seg((x0, y), (x1, y), pcbnew.B_SilkS, 0.15)
+    p.text('MAIN PCB TOP', 46.3, y + 0.95, 0.8, pcbnew.B_SilkS)
+
 def front():
     p = Panel('front'); p.common()
     fx = lambda bx: X0 + bx                    # main-board x -> panel x (front, seen from the front)
@@ -266,6 +272,7 @@ def front():
         p.smd(ref, x, y, [(n, -dx, dy, w, h, nt) for n, dx, dy, w, h, nt in pd], val)    # pad 1 (5V) towards the LED
     # ---- solder pads to the main PCB edge pads J6 (3V3 / SCL / SDA / DIN / 5V / GND, main-board x 61.6 ... 78.1, 3.3 mm pitch)
     PAD_H = 3.0
+    card_line(p)
     PY = zy(PCB_TOP_Z) - PAD_H / 2             # pad spans z = 8.6 ... 11.6 mm: right-angle fillet with the main-PCB pad
     for k, nt in enumerate(('3V3', 'SCL', 'SDA', 'DIN', '5V', 'GND')):
         p.smd('PAD_' + nt, fx(61.6 + 3.3 * k), PY, [(1, 0, 0, 2.4, PAD_H, nt)], attr_smd=False)

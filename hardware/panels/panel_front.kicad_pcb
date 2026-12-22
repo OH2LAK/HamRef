@@ -675,6 +675,8 @@
     )
   )
 
+  (gr_line (start 82.5 17.4) (end 99 17.4)
+    (stroke (width 0.15) (type default)) (layer "B.SilkS") (tstamp 04fe5ec2-4e1d-4281-b74f-4b3c308f4589))
   (gr_line (start 20.8 13.9) (end 20.8 4.9)
     (stroke (width 0.12) (type default)) (layer "B.SilkS") (tstamp 0a231dbd-3b9c-4f24-a993-bb15ae92cd05))
   (gr_line (start 31.299999 3.65) (end 61.3 3.65)
@@ -689,6 +691,8 @@
     (stroke (width 0.12) (type default)) (layer "B.SilkS") (tstamp 98842b17-59d6-4a3e-b59a-4582f431e250))
   (gr_line (start 61.3 15.15) (end 31.299999 15.15)
     (stroke (width 0.12) (type default)) (layer "B.SilkS") (tstamp d6bd6528-1d81-455c-a095-bdb76f9f24bc))
+  (gr_line (start 6 17.4) (end 62.2 17.4)
+    (stroke (width 0.15) (type default)) (layer "B.SilkS") (tstamp e35457ae-06de-453f-8e0b-f5011ffb7c09))
   (gr_line (start 31.299999 15.15) (end 31.299999 3.65)
     (stroke (width 0.12) (type default)) (layer "B.SilkS") (tstamp f41349e3-59c7-4177-a9f9-607cd1f8daad))
   (gr_poly
@@ -1870,6 +1874,9 @@
     (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (tstamp f624e2a0-1373-45b9-b286-66ebdfbbe6df))
   (gr_arc (start 105 22) (mid 103.828427 24.828427) (end 101 26)
     (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (tstamp fbec7e13-8469-4907-baf8-3c9705f311de))
+  (gr_text "MAIN PCB TOP" (at 46.3 18.349999) (layer "B.SilkS") (tstamp 5be9a2f4-7550-4d03-be2f-aef4e867820a)
+    (effects (font (size 0.8 0.8) (thickness 0.15)) (justify mirror))
+  )
   (gr_text "OLED: display side to panel, pin 1 down" (at 46.3 16.3) (layer "B.SilkS") (tstamp a37a1e26-bb49-4acd-8b32-757b42a7003b)
     (effects (font (size 0.8 0.8) (thickness 0.15)) (justify mirror))
   )

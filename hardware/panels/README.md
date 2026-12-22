@@ -21,7 +21,7 @@ the HamREF-splitter panels.
 | LED1 GPSDO, LED2 NTP | SK6812MINI-E reverse-mount RGB LEDs (LCSC C5149201) in 3.5 x 3.2 mm cut-outs at panel x 74.0, pads on the inside. Land pattern copied from the Adafruit NeoKey board (pads 1.2 x 0.9 mm at x +-2.65, y +-0.75 mm). Data chain: J7 DIN -> LED2 (NTP, index 0) -> LED1 (GPSDO, index 1). |
 | C1, C2 | 100 nF 0603 LED decoupling |
 | Encoder hole 7.5 mm | Bourns PEC12R-2220F-S0024 right-angle encoder (Bourns 'vertical mount', no bushing) on the main PCB front edge (SW1): its 7 mm collar and 6 mm D shaft pass through the panel, no nut. The encoder is held by the main PCB, which is held by the soldered front panel. Hole height assumes the shaft centre 7.0 mm above the main PCB: **check against the PEC12R-2xxxF drawing** before ordering. Use a knob of 14 mm diameter or less (screw heads). |
-| Solder pads 3V3 / SCL / SDA / DIN / 5V / GND | 2.4 x 3.0 mm at 3.3 mm pitch, panel x = 64.1 ... 80.6 mm (main PCB J6 x = 61.6 ... 78.1 mm), from 8.6 to 11.6 mm above the case bottom: right-angle solder joint to the J6 edge pads on the main PCB, as on the splitter. I2C pull-ups are on the main PCB (R20, R21). |
+| Solder pads 3V3 / SCL / SDA / DIN / 5V / GND | 2.4 x 3.0 mm at 3.3 mm pitch, panel x = 64.1 ... 80.6 mm (main PCB J6 x = 61.6 ... 78.1 mm), from 8.6 to 11.6 mm above the case bottom: right-angle solder joint to the J6 edge pads on the main PCB, as on the splitter. The line `MAIN PCB TOP` on the inside silkscreen marks the top surface of the main PCB (8.6 mm). I2C pull-ups are on the main PCB (R20, R21). |
 
 ## Rear panel
 | Connector | Panel x (mm) | Hole |
