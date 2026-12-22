@@ -126,6 +126,8 @@ Front and rear panels are 2 mm FR4 PCBs (matte black solder mask, white silkscre
 
 ![Rear panel](docs/images/panel_rear_outside.png)
 
+The rear panel lets you choose the connector type for each of the three outputs (10 MHz, 1PPS, AUX) when you build it. The holes are milled for **SMA** bulkhead connectors (D-shaped, so the connector cannot turn). Around each of them is a perforated outline of the larger **BNC** D-hole (9.7 mm, 9.0 mm across the flat): to fit a BNC connector, break out the perforated ring and file the edge smooth. The GNSS antenna input is always SMA and has no perforation.
+
 ## Building it yourself
 
 Firmware: see [`firmware/README.md`](firmware/README.md) (Pico SDK, CMake, UF2). The disciplining loop can be tried without hardware with the host simulation described there. Hardware: open `hardware/proto-v0.1/` in KiCad; the pre-order checklist is in [`docs/hardware/board-finishing-checklist.md`](docs/hardware/board-finishing-checklist.md). A bill of materials and bring-up guide will follow once the board is built.
