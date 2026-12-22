@@ -303,7 +303,8 @@ def rear():
     p = Panel('rear'); p.common()
     rx = lambda bx: X0 + BOARD_W - bx          # main-board x -> panel x (rear, seen from behind)
     SY = 10.0                                  # connector axis: z = 16 mm (7.4 mm above the main PCB)
-    p.text('GNSS ANT', rx(14.0), 20.6, 1.4); dcut(p, rx(14.0), SY, SMA_D, SMA_FLAT)
+    p.text('GNSS ANT', rx(14.0), 20.6, 1.4); p.text('3.3V DC', rx(14.0), 23.2, 1.1)   # antenna bias from LEA-M8S VCC_RF through 10 ohm (R5): no 5 V antennas
+    dcut(p, rx(14.0), SY, SMA_D, SMA_FLAT)
     nperf = 0
     for bx, lab in ((30.0, '10MHz'), (47.0, '1PPS'), (64.0, 'AUX')):
         x = rx(bx); dcut(p, x, SY, SMA_D, SMA_FLAT)

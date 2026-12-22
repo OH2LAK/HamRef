@@ -1,6 +1,6 @@
 (kicad_sch (version 20230121) (generator hamref-gen)
 
-  (uuid f1b3435a-5b7f-4de8-a1f8-f28164203695)
+  (uuid 5554b159-e592-4c5e-819b-3c51a731ca95)
 
   (paper "A3")
   (lib_symbols)
@@ -8,7 +8,7 @@
   (sheet (at 30 30) (size 60 15)
     (stroke (width 0.1524) (type solid))
     (fill (color 0 0 0 0.0))
-    (uuid 46b0e8dc-2d6c-4b7b-a116-f8d007d1a1af)
+    (uuid 49365798-eeaf-409f-9581-32891b81d401)
     (property "Sheetname" "Power" (at 30 29.0 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -17,7 +17,7 @@
     )
     (instances
       (project "hamref_proto_v0_1"
-        (path "/f1b3435a-5b7f-4de8-a1f8-f28164203695" (page "2"))
+        (path "/5554b159-e592-4c5e-819b-3c51a731ca95" (page "2"))
       )
     )
   )
@@ -25,7 +25,7 @@
   (sheet (at 30 60) (size 60 15)
     (stroke (width 0.1524) (type solid))
     (fill (color 0 0 0 0.0))
-    (uuid a06ee5a3-0bcd-4142-a1ff-f7f827a5342c)
+    (uuid ee387a76-1be6-43b9-9a32-003f08a141a7)
     (property "Sheetname" "GNSS" (at 30 59.0 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -34,7 +34,7 @@
     )
     (instances
       (project "hamref_proto_v0_1"
-        (path "/f1b3435a-5b7f-4de8-a1f8-f28164203695" (page "3"))
+        (path "/5554b159-e592-4c5e-819b-3c51a731ca95" (page "3"))
       )
     )
   )
@@ -42,7 +42,7 @@
   (sheet (at 30 90) (size 60 15)
     (stroke (width 0.1524) (type solid))
     (fill (color 0 0 0 0.0))
-    (uuid d894189a-2ceb-44ac-b5b3-a5adfbf36ac1)
+    (uuid 18a88136-de99-45d2-9c07-1e8a3d9d103e)
     (property "Sheetname" "Clock" (at 30 89.0 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -51,7 +51,7 @@
     )
     (instances
       (project "hamref_proto_v0_1"
-        (path "/f1b3435a-5b7f-4de8-a1f8-f28164203695" (page "4"))
+        (path "/5554b159-e592-4c5e-819b-3c51a731ca95" (page "4"))
       )
     )
   )
@@ -59,7 +59,7 @@
   (sheet (at 30 120) (size 60 15)
     (stroke (width 0.1524) (type solid))
     (fill (color 0 0 0 0.0))
-    (uuid 0477127b-3db4-4987-993b-3c04b7878e0e)
+    (uuid e00f4938-5227-4564-8c29-b4b00837c014)
     (property "Sheetname" "MCU_UI" (at 30 119.0 0)
       (effects (font (size 1.27 1.27)))
     )
@@ -68,7 +68,7 @@
     )
     (instances
       (project "hamref_proto_v0_1"
-        (path "/f1b3435a-5b7f-4de8-a1f8-f28164203695" (page "5"))
+        (path "/5554b159-e592-4c5e-819b-3c51a731ca95" (page "5"))
       )
     )
   )

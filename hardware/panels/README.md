@@ -30,7 +30,7 @@ the HamREF-splitter panels.
 | AUX OUT | 38.5 | SMA D hole milled, BNC break-out ring |
 | 1PPS OUT | 55.5 | SMA D hole milled, BNC break-out ring |
 | 10 MHz REF OUT | 72.5 | SMA D hole milled, BNC break-out ring |
-| GNSS ANT | 88.5 | SMA D hole only |
+| GNSS ANT / 3.3V DC | 88.5 | SMA D hole only; the connector carries 3.3 V antenna bias |
 
 Connector axes are 16.0 mm above the case bottom (7.4 mm above the main PCB).
 SMA D hole: 6.5 mm, flat 6.1 mm (as on the splitter). BNC option: a ring of 0.7 mm

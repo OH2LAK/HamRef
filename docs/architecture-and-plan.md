@@ -372,6 +372,12 @@ Aktiivinen GNSS-antenni (SMA, V_ANT + R_BIAS, antennisupervisor)
 6. **Firmware** — UBX-parsinta, PIO-pohjainen PPS-kaappaus/taajuuslaskenta ja disciplining-silmukka, OLED-status-UI + enkooderivalikko, tilaledien ohjaus, USB-CDC-kellopalvelu ja -konfigurointi.
 7. **Kalibrointi ja verifiointi** — 10 MHz verrataan referenssitaajuuslaskuriin/toiseen GPSDO:hon, NTP/PPS-tarkkuus tarkistetaan (chronyc tracking), pitkän ajan holdover-testi, OCXO:n lämmitysvirtapiikin mittaus USB-syötöstä.
 
+## Tuotantoversion muutoslista (aloitettu 2026-12-22)
+
+- **J1 (5V_EXT) pois**, se on vain prototestausta varten. Samalla JP1 käy tarpeettomaksi: F1 suoraan 5V_MAIN-linjaan ja USB-virran kierto levyn vasempaan reunaan pois.
+- **GNSS-antennin irtoamisen tunnistus** on mukana jo protossa (lisätty 2026-12-22: U12 TLV9001, R28 560 Ω, R29 100 kΩ, C43, TP15; HIM UBX-15030060 kuva 13). Säilytetään tuotantoversiossa, jos testi onnistuu. Testiohje: `docs/hardware/board-finishing-checklist.md`, luku 6. Varmistettava erityisesti polariteetti, koska u-bloxin manuaali on siinä ristiriitainen (luvut 1.5.5 ja 2.4.2); jos se on väärin päin, vaihdetaan U12:n tulot tuotantolevylle. OPEN on vain ilmoitus eikä saa estää toimintaa (DC-erotettu jakaja tai passiiviantenni näyttää irronneelta).
+- **Suojakuoren paikka Si5351C:lle (U9)**, jos protomittaus osoittaa tarpeen: GNSS:n C/N0 ja REF OUTin spektri AUX päällä ja pois (`docs/hardware/board-finishing-checklist.md`, luku 7). Kuori tarvitsee tilaa U9:n, sen kondensaattoreiden ja FB2:n ympäriltä, joten REF OUT -puskuri U7 (nyt 7 mm päässä) siirretään samalla kauemmas. Firmware pitää AUXin pois päältä, kun sitä ei käytetä.
+
 ## Avoimet kysymykset / riskit seuraavaan kierrokseen
 - **OCXO:n fyysinen korkeus AKG 105.26:n 26 mm sisätilaan** — ratkaistu valinnalla CTI OSC5A2B02 (noin 12–13 mm); mitta 25,4 × 25,4 × 12,5 mm ja nastajako vahvistettu datalehdestä. Moni 5V surplus-OCXO (Trimble 65256, IsoTemp 143-141 ym.) on fyysisesti liian korkea/iso matalaan koteloon; OCXO-valinta pitää tehdä sekä sähköisin että mekaanisin perustein.
 - Tarkka OCXO-osavalinta ja hankintakanava (surplus eBay vs. uusi vastaava) — hinta/saatavuus/koko selvitettävä ennen tilausta.

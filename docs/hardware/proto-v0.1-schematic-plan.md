@@ -6,7 +6,7 @@ Tila: **v0.1 luonnos**, ei vielä layoutia. Kaaviot käyttävät global label -k
 
 ## Tarkistukset tehty
 
-- Nettilista (`kicad-cli sch export netlist`) latautuu: 109 komponenttia, 85 nettiä.
+- Nettilista (`kicad-cli sch export netlist`) latautuu: 121 komponenttia, 90 nettiä.
 - ERC-lite (oma tarkistus): ei yhden solmun nettejä, ei kytkemättömiä käyttöpinnejä, kaikki jalanjäljet löytyvät KiCad-kirjastoista (paitsi oma RP2350-Plus, joka on projektissa).
 - Pinninumerot tarkistettu symbolikirjastoista; LEA-M8S, Si5351C, AD5693R, TPS2065C, LP5907, 74xG-sirut vastaavat datasheet-tietoja.
 
@@ -48,11 +48,11 @@ Tila: **v0.1 luonnos**, ei vielä layoutia. Kaaviot käyttävät global label -k
 
 ## Sivu: GNSS
 
-LEA-M8S 3V3_GNSS:llä. UART GP0/GP1, RESET (GP9, ei ajeta ylös), EXTINT0 (GP10), TIMEPULSE -> 74LVC1G17 -> PPS_GNSS (GP6). VDD_USB maahan, V_BCKP = VCC. Antennibias VCC_RF -> 10 ohm -> V_ANT, 10 nF V_ANT:ssä. SMA takapaneelille.
+LEA-M8S 3V3_GNSS:llä. UART GP0/GP1, RESET (GP9, ei ajeta ylös), EXTINT0 (GP10), TIMEPULSE -> 74LVC1G17 -> PPS_GNSS (GP6). VDD_USB maahan, V_BCKP = VCC. Antennibias VCC_RF -> 10 ohm -> V_ANT, 10 nF V_ANT:ssä. Antennin irtoamisen tunnistus: U12 (TLV9001) vertaa V_ANT:ia kynnykseen VCC_RF - 18 mV ja ohjaa pinniä 20 (ANT_DET_N, alhaalla = antenni ottaa yli n. 1,8 mA), testipiste TP15. SMA takapaneelille.
 
 | Viite | Osa | Arvo | Jalanjälki | MPN | Pinnit → netit |
 |---|---|---|---|---|---|
-| U3 | LEA-M8S | LEA-M8S-0 | RF_GPS:ublox_LEA | LEA-M8S-0-10 | 3(TXD)→GNSS_TXD; 4(RXD)→GNSS_RXD; 6(VCC)→3V3_GNSS; 7(GND)→GND; 10(~{RESET})→GNSS_RESET; 11(V_BCKP)→3V3_GNSS; 13(GND)→GND; 14(GND)→GND; 15(GND)→GND; 16(RF_IN)→GNSS_RF; 17(GND)→GND; 18(VCC_RF)→VCC_RF; 19(V_ANT)→V_ANT; 24(VDD_USB)→GND; 27(EXTINT0)→GNSS_EXTINT; 28(TIMEPULSE)→GNSS_TIMEPULSE _RESET_N: drive low or hi-Z only. SDA/SCL (DDC) unused. USB unused._ |
+| U3 | LEA-M8S | LEA-M8S-0 | RF_GPS:ublox_LEA | LEA-M8S-0-10 | 3(TXD)→GNSS_TXD; 4(RXD)→GNSS_RXD; 6(VCC)→3V3_GNSS; 7(GND)→GND; 10(~{RESET})→GNSS_RESET; 11(V_BCKP)→3V3_GNSS; 13(GND)→GND; 14(GND)→GND; 15(GND)→GND; 16(RF_IN)→GNSS_RF; 17(GND)→GND; 18(VCC_RF)→VCC_RF; 19(V_ANT)→V_ANT; 20(EXTINT1)→ANT_DET_N; 24(VDD_USB)→GND; 27(EXTINT0)→GNSS_EXTINT; 28(TIMEPULSE)→GNSS_TIMEPULSE _RESET_N: drive low or hi-Z only. SDA/SCL (DDC) unused. USB unused._ |
 | J2 | Conn_Coaxial | UFL GNSS ANT | Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical | KH-IPEX-K501-29 | 1(In)→GNSS_RF; 2(Ext)→GND _u.FL -> SMA bulkhead pigtail (rear panel, always SMA)_ |
 | R5 | R | 10 | Resistor_SMD:R_0402_1005Metric |  | 1→VCC_RF; 2→V_ANT |
 | C12 | C | 10nF | Capacitor_SMD:C_0402_1005Metric |  | 1→V_ANT; 2→GND |
@@ -66,6 +66,11 @@ LEA-M8S 3V3_GNSS:llä. UART GP0/GP1, RESET (GP9, ei ajeta ylös), EXTINT0 (GP10)
 | TP8 | TestPoint | GNSS_RXD | TestPoint:TestPoint_Pad_D1.5mm |  | 1→GNSS_RXD |
 | TP9 | TestPoint | PPS_GNSS | TestPoint:TestPoint_Pad_D1.5mm |  | 1→PPS_GNSS |
 | R6 | R | 100k | Resistor_SMD:R_0402_1005Metric |  | 1→GNSS_EXTINT; 2→GND _keeps EXTINT0 low at boot (MCU GP10 drives it)_ |
+| U12 | MCP6001-OT | TLV9001 | Package_TO_SOT_SMD:SOT-23-5 | TLV9001IDBVR | 1→ANT_DET_N; 2(V-)→GND; 3(+)→V_ANT; 4(-)→ANT_TH; 5(V+)→VCC_RF _antenna current comparator: rail-to-rail input, offset max 1.6 mV_ |
+| R28 | R | 560 | Resistor_SMD:R_0402_1005Metric |  | 1→VCC_RF; 2→ANT_TH |
+| R29 | R | 100k | Resistor_SMD:R_0402_1005Metric |  | 1→ANT_TH; 2→GND |
+| C43 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→VCC_RF; 2→GND |
+| TP15 | TestPoint | ANT_DET_N | TestPoint:TestPoint_Pad_D1.5mm |  | 1→ANT_DET_N |
 
 ## Sivu: Clock
 

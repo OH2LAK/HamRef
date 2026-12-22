@@ -139,7 +139,7 @@ lab(put_text('FRONT PANEL', [(69.85 + dx, y) for y in (74.2, 73.4, 72.6, 71.8) f
 lab(near(byref['SW1'], 'ENCODER', ('above', 'left', 'right')), 'SW1 title')
 # test point net names, vertical above each pad
 TPN = {'TP1': '5V', 'TP2': '5V_OX', 'TP3': '3V3_GN', 'TP4': '3V3', 'TP5': '5V_DAC', 'TP6': 'GND', 'TP7': 'GTXD',
-       'TP8': 'GRXD', 'TP9': 'PPS_G', 'TP10': 'EFC', 'TP11': 'OCXO', 'TP12': 'AUX', 'TP13': 'PPS', 'TP14': 'FLT'}
+       'TP8': 'GRXD', 'TP9': 'PPS_G', 'TP10': 'EFC', 'TP11': 'OCXO', 'TP12': 'AUX', 'TP13': 'PPS', 'TP14': 'FLT', 'TP15': 'ANT_DET'}
 for i, (ref, nm) in enumerate(TPN.items()):
     TP_Y = 76.6
     if byref[ref].GetPosition().y / 1e6 - OY < 74.0:     # test points placed on their net, away from the row

@@ -82,8 +82,8 @@ N = S('GNSS','gnss.kicad_sch', 150, 40)
 N.text('GNSS: u-blox LEA-M8S on 3V3_GNSS. UART to MCU, TIMEPULSE -> 74LVC1G17 -> GP6. USB not used (VDD_USB=GND).', 30, 20, 2.5)
 N.text('ANT bias: VCC_RF -> 10R -> V_ANT, 10nF at V_ANT (HIM). RF_IN straight to u.FL (short 50ohm trace); u.FL-SMA pigtail to the rear panel.', 30, 28, 1.6)
 N.add(ref('U'),'RF_GPS','LEA-M8S','LEA-M8S-0',
-  pins={'3':'GNSS_TXD','4':'GNSS_RXD','6':'3V3_GNSS','10':'GNSS_RESET','11':'3V3_GNSS','16':'GNSS_RF','18':'VCC_RF','19':'V_ANT','24':'GND','27':'GNSS_EXTINT','28':'GNSS_TIMEPULSE'},
-  nc=('1','2','5','8','9','12','20','21','22','23','25','26'), fp=FP['lea'], xy=(60,100), mpn='LEA-M8S-0-10', mfr='u-blox',
+  pins={'3':'GNSS_TXD','4':'GNSS_RXD','6':'3V3_GNSS','10':'GNSS_RESET','11':'3V3_GNSS','16':'GNSS_RF','18':'VCC_RF','19':'V_ANT','20':'ANT_DET_N','24':'GND','27':'GNSS_EXTINT','28':'GNSS_TIMEPULSE'},
+  nc=('1','2','5','8','9','12','21','22','23','25','26'), fp=FP['lea'], xy=(60,100), mpn='LEA-M8S-0-10', mfr='u-blox',
   note='RESET_N: drive low or hi-Z only. SDA/SCL (DDC) unused. USB unused.')
 LEA = N.last
 N.add(ref('J'),'Connector','Conn_Coaxial','UFL GNSS ANT',{'1':'GNSS_RF','2':'GND'},FP['ufl'],xy=(120,60),mfr='Kinghelm',mpn='KH-IPEX-K501-29',note='u.FL -> SMA bulkhead pigtail (rear panel, always SMA)')
@@ -172,6 +172,12 @@ K.R('10k SINE','SQ_IN','3V3', dnp=True); K.R('10k SINE','SQ_IN','GND', dnp=True)
 K.add(ref('U'),'74xGxx','74LVC1G17','74LVC1G17 SINE',{'2':'SQ_IN','4':'SQ_OUT','5':'3V3'},FP['sot5'],nc=('1',),dnp=True,mpn='SN74LVC1G17DBVR',mfr='TI',note='sine to square, Schmitt input')
 K.C('100nF SINE','3V3','GND', dnp=True)
 K.R('0R SINE','SQ_OUT','OCXO_OUT_RAW', dnp=True)
+
+# ===== GNSS antenna current detection (u-blox HIM UBX-15030060 figure 13), added 2026-12-22; at the end so reference numbers stay =====
+N.text('ANTENNA OPEN DETECTION: antenna current through R5 (10R) pulls V_ANT below ANT_TH (VCC_RF - 18 mV) above about 1.8 mA: ANT_DET_N low = antenna draws current.', 130, 88, 1.6)
+N.set(LEA)
+N.add(ref('U'),'Amplifier_Operational','MCP6001-OT','TLV9001',{'1':'ANT_DET_N','2':'GND','3':'V_ANT','4':'ANT_TH','5':'VCC_RF'},FP['sot5'],mpn='TLV9001IDBVR',mfr='TI',note='antenna current comparator: rail-to-rail input, offset max 1.6 mV')
+N.R('560','VCC_RF','ANT_TH'); N.R('100k','ANT_TH','GND'); N.C('100nF','VCC_RF','GND'); N.TP('ANT_DET_N')
 
 g.write()
 import shutil

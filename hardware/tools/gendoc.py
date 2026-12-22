@@ -8,14 +8,14 @@ secs=collections.OrderedDict()
 for p in parts: secs.setdefault(p['sheet'],[]).append(p)
 intro={
 'Power':'5V_USB (moduulin VBUS) tai 5V_EXT valitaan jumpperilla JP1 -> 5V_MAIN. TVS (SMBJ5.0A), Schottky moduulin VSYS:lle, TPS2065C OCXO:n virtakytkimenä (EN = GP21, vikalippu FLT = GP16), LP5907-3.3 puhtaana 3V3_GNSS:nä, ferriittisuodatettu 5V_DAC, 5V-mittaus ADC:lle (GP26), testipisteet. Ei kiinnitysreikiä: levy liukuu kotelon uriin.',
-'GNSS':'LEA-M8S 3V3_GNSS:llä. UART GP0/GP1, RESET (GP9, ei ajeta ylös), EXTINT0 (GP10), TIMEPULSE -> 74LVC1G17 -> PPS_GNSS (GP6). VDD_USB maahan, V_BCKP = VCC. Antennibias VCC_RF -> 10 ohm -> V_ANT, 10 nF V_ANT:ssä. SMA takapaneelille.',
+'GNSS':'LEA-M8S 3V3_GNSS:llä. UART GP0/GP1, RESET (GP9, ei ajeta ylös), EXTINT0 (GP10), TIMEPULSE -> 74LVC1G17 -> PPS_GNSS (GP6). VDD_USB maahan, V_BCKP = VCC. Antennibias VCC_RF -> 10 ohm -> V_ANT, 10 nF V_ANT:ssä. Antennin irtoamisen tunnistus: U12 (TLV9001) vertaa V_ANT:ia kynnykseen VCC_RF - 18 mV ja ohjaa pinniä 20 (ANT_DET_N, alhaalla = antenni ottaa yli n. 1,8 mA), testipiste TP15. SMA takapaneelille.',
 'Clock':'CTI OSC5A2B02 (5V_OCXO), EFC: AD5693R (I2C1 0x4C, 5V_DAC) -> 2x (4.7k + 10uF) -> EFC, takaisinluku jakajalla ADC_EFC (GP28), NTC (GP27). OCXO -> 74LVC1G17 (3V3) -> GP7 + Si5351C CLKIN; erillinen 74AHCT1G125 (5V_OCXO) -> REF OUT BNC. 1PPS OUT: JP3 valitsee GNSS/MCU, 74LVC1G125 -> BNC. Si5351C (I2C0 0x60, CLKIN = OCXO) CLK0 -> AUX OUT BNC; XTAL-jalanjälki DNP.',
 'MCU_UI':'RP2350-Plus (omat symboli ja jalanjälki), I2C0-pullupit, OLED-, enkooderi- ja LED-liittimet (WS2812 tasonsiirto 74AHCT1G125 5V:lle), GNSS-reset-, RUN- ja spare-GPIO-liittimet.'}
 o=['# HamREF proto-PCB v0.1 – kaaviosuunnitelma','',
 '> Generoitu automaattisesti samasta speksistä kuin KiCad-kaaviot (`hardware/tools/build.py`). Älä muokkaa käsin – muuta speksiä ja generoi uudelleen, tai muokkaa KiCadissa ja päivitä tämä.','',
 'Tila: **v0.1 luonnos**, ei vielä layoutia. Kaaviot käyttävät global label -kytkentöjä (netti = nimi), joten ne ovat täsmällisiä mutta visuaalisesti siistittävissä KiCadissa. Hierarkia: `Power`, `GNSS`, `Clock`, `MCU_UI`.','',
 '## Tarkistukset tehty','',
-'- Nettilista (`kicad-cli sch export netlist`) latautuu: 109 komponenttia, 85 nettiä.',
+'- Nettilista (`kicad-cli sch export netlist`) latautuu: %d komponenttia, %d nettiä.' % (len(parts), len(re.findall(r'\(net \(code', netl))),
 '- ERC-lite (oma tarkistus): ei yhden solmun nettejä, ei kytkemättömiä käyttöpinnejä, kaikki jalanjäljet löytyvät KiCad-kirjastoista (paitsi oma RP2350-Plus, joka on projektissa).',
 '- Pinninumerot tarkistettu symbolikirjastoista; LEA-M8S, Si5351C, AD5693R, TPS2065C, LP5907, 74xG-sirut vastaavat datasheet-tietoja.','']
 for sname,pl in secs.items():

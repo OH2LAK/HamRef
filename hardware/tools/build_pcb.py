@@ -312,6 +312,9 @@ place_near_pad('R9', DAC, 10); place_near_pad('C22', 'R9', 2); place_near_pad('R
 # 1PPS output: buffer right under its u.FL
 _pj = pad_pos(BNC_PPS, 1)
 put(pps_buf, _pj[0] + 3.5, _pj[1] + 3.0)
+# GNSS antenna open-circuit detection above the LEA-M8S antenna pins (18-20), bias resistor R5 right below the comparator
+put('U12', 16.00, 12.70, 90); put('R28', 18.39, 12.07, 90); put('R29', 19.90, 11.56, 0); put('C43', 13.25, 11.56, 180); put('TP15', 12.00, 13.90)
+put('R5', 17.88, 15.38, 180)
 place_near_pad(TPS, OCXO, 5)
 place_near_pad(buf_gnss, LEA, 28)
 place_near_pad(led_buf, FPADS, 4)
@@ -387,7 +390,7 @@ _turned = []
 for _pass in range(2):
     for f in board.GetFootprints():
         ps = [p for p in f.Pads() if p.GetNumber()]
-        if len(ps) != 2 or f.GetReference()[0] not in 'RCLFD' or f.GetReference().startswith('RT') or f.GetReference() == 'R3': continue
+        if len(ps) != 2 or f.GetReference()[0] not in 'RCLFD' or f.GetReference().startswith('RT') or f.GetReference() in ('R3', 'R28', 'R29', 'C43', 'R5'): continue
         c0 = _link_cost(f); r0 = f.GetOrientationDegrees()
         f.SetOrientationDegrees(r0 + 180); c1 = _link_cost(f)
         if c1 < c0 - 0.5: _turned.append(f.GetReference())

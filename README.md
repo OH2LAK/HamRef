@@ -84,7 +84,7 @@ Key hardware decisions so far:
 | Item | Decision | Notes |
 |---|---|---|
 | GNSS module | u-blox LEA-M8S | Fixed — parts already on hand. Footprint and pinout are shared with LEA-M8T. |
-| Antenna | Active, external | Antenna supervisor + R_BIAS per u-blox HIM. |
+| Antenna | Active, external, 3.3 V | The antenna connector carries about 3.3 V DC for the antenna amplifier (LEA-M8S VCC_RF through 10 Ω). Use an antenna rated for 3.3 V, or 3-5 V; a 5 V only antenna does not work with this board. Antenna supervisor + R_BIAS per u-blox HIM. |
 | MCU | RP2350A on a ready-made Waveshare RP2350-Plus module (USB-C) | Ready-made module, soldered to the main PCB by its castellated pads, keeps HamREF easy to build as a kit. PIO blocks give deterministic 10 MHz counting and 1PPS timestamping without WiFi interrupt jitter; native USB (TinyUSB); UF2 firmware updates. No WiFi in v1. Raspberry Pi Pico 2 (micro-USB) remains a fallback. |
 | Oscillator | 5 V OCXO, analog EFC (CTI OSC5A2B02 selected for the prototype) | e.g. Trimble 65256 / IsoTemp 143-141 / CTI OC5SVC25 / Bliley NV47M1008 class part — physical height inside the 22 mm case is still open, see architecture doc. |
 | Enclosure | Fischer Elektronik AKG 105.26 (AKG1052680ME) | 105 × 100.3 × 26 mm extruded aluminum, 100 mm eurocard. |
