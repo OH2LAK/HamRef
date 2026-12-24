@@ -20,7 +20,7 @@ FP = dict(
  h7='Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical',
  s2='Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical_SMD_Pin1Left',   # SMD jumpers: staggered gull-wing pads, JLC places them
  s3='Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical_SMD_Pin1Left',
- ufl='Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical', enc='Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC12R-2x17F-Sxxxx',
+ ufl='Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical', enc='Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC09-2xxxF-Sxxxx',
  fpads='HamREF:FrontPanel_EdgePads_1x06_P3.3mm',
  lea='RF_GPS:ublox_LEA', qfn20='Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.6x2.6mm', msop10='Package_SO:MSOP-10_3x3mm_P0.5mm',
  xtal='Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', ocxo='HamREF:OCXO_OSC5A2B02_EST',
@@ -150,7 +150,7 @@ M.add(ref('A'),'HamREF','RP2350-Plus','RP2350-Plus',
   nc=('35','37'),fp='HamREF:RP2350-Plus_Castellated',xy=(80,110),mfr='Waveshare',mpn='RP2350-Plus',note='footprint to be drawn from STEP/drawing; see docs')
 M.R('4.7k','I2C0_SDA','3V3'); M.R('4.7k','I2C0_SCL','3V3')
 M.C('10uF 10V','3V3','GND','c8'); M.C('100nF','3V3','GND')
-M.add(ref('SW'),'Device','RotaryEncoder_Switch','ENC PEC12R horiz',{'A':'ENC_A','B':'ENC_B','C':'GND','S1':'ENC_SW','S2':'GND'},FP['enc'],mfr='Bourns',mpn='PEC12R-2220F-S0024',note='right-angle encoder on the front edge, shaft through the front panel; hand-soldered')
+M.add(ref('SW'),'Device','RotaryEncoder_Switch','ENC PEC09 horiz',{'A':'ENC_A','B':'ENC_B','C':'GND','S1':'ENC_SW','S2':'GND'},FP['enc'],mfr='Bourns',mpn='PEC09-2320F-S0015',note='right-angle encoder on the front edge, M7 bushing with nut through the front panel; hand-soldered')
 for n in ('ENC_A','ENC_B','ENC_SW'): M.C('100nF',n,'GND')
 M.add(ref('U'),'74xGxx','74AHCT1G125','74AHCT1G125',{'1':'GND','2':'LED_DATA_3V3','4':'LED_DATA_BUF','5':'5V_MAIN'},FP['sot5'],mpn='SN74AHCT1G125DBVR',mfr='TI',note='3V3 -> 5V level shift for the SK6812MINI-E LEDs on the front panel PCB')
 M.R('330','LED_DATA_BUF','LED_DATA'); M.C('100nF','5V_MAIN','GND')

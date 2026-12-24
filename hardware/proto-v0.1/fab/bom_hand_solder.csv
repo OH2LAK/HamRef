@@ -3,6 +3,6 @@ RP2350-Plus,A1,RP2350-Plus_Castellated,RP2350-Plus,1
 100uF 10V,"C1,C5",CP_Radial_D6.3mm_P2.50mm,,2
 5V_EXT,J1,PinHeader_1x02_P2.54mm_Vertical,,1
 J SPARE GPIO,J9,PinHeader_1x07_P2.54mm_Vertical,,1
-ENC PEC12R horiz,SW1,RotaryEncoder_Bourns_Horizontal_PEC12R-2x17F-Sxxxx,PEC12R-2220F-S0024,1
+ENC PEC09 horiz,SW1,RotaryEncoder_Bourns_Horizontal_PEC09-2xxxF-Sxxxx,PEC09-2320F-S0015,1
 LEA-M8S-0,U3,ublox_LEA,LEA-M8S-0-10,1
 OSC5A2B02,X1,OCXO_OSC5A2B02_EST,OSC5A2B02,1

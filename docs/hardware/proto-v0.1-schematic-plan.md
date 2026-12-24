@@ -146,7 +146,7 @@ RP2350-Plus (omat symboli ja jalanjälki), I2C0-pullupit, OLED-, enkooderi- ja L
 | R21 | R | 4.7k | Resistor_SMD:R_0402_1005Metric |  | 1→I2C0_SCL; 2→3V3 |
 | C35 | C | 10uF 10V | Capacitor_SMD:C_0805_2012Metric |  | 1→3V3; 2→GND |
 | C36 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→3V3; 2→GND |
-| SW1 | RotaryEncoder_Switch | ENC PEC12R horiz | Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC12R-2x17F-Sxxxx | PEC12R-2220F-S0024 | A(A)→ENC_A; B(B)→ENC_B; C(C)→GND; S1(S1)→ENC_SW; S2(S2)→GND _right-angle encoder on the front edge, shaft through the front panel; hand-soldered_ |
+| SW1 | RotaryEncoder_Switch | ENC PEC09 horiz | Rotary_Encoder:RotaryEncoder_Bourns_Horizontal_PEC09-2xxxF-Sxxxx | PEC09-2320F-S0015 | A(A)→ENC_A; B(B)→ENC_B; C(C)→GND; S1(S1)→ENC_SW; S2(S2)→GND _right-angle encoder on the front edge, M7 bushing with nut through the front panel; hand-soldered_ |
 | C37 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→ENC_A; 2→GND |
 | C38 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→ENC_B; 2→GND |
 | C39 | C | 100nF | Capacitor_SMD:C_0402_1005Metric |  | 1→ENC_SW; 2→GND |

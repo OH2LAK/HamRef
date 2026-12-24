@@ -32,7 +32,7 @@ Kotelo on lukittu: **Fischer Elektronik AKG 105.26** (AKG1052680ME) — kaksi pu
 
 26 mm sisäkorkeus muuttaa aiempaa käyttöliittymäsuunnitelmaa:
 - **Väri-TFT (240x240) ei mahdu** — sekä itse moduuli että sen liitin/piirilevyn paksuus vievät tyypillisesti enemmän kuin 26 mm jää käytettäväksi kortin molemmin puolin. → vaihdettu **0.91" 128x32 mono-OLEDiin** (I2C, SSD1306-luokkaa, ~36×12,5 mm PCB). Tarkka koko-/piirilevyvertailu ks. "Näyttövalinta" alla.
-- **Enkooderi mahtuu kuitenkin** — tarkistettu EC11-luokan enkooderin mitat: runko n. 11,7 × 12–13 mm, korkeus vain 4,5–8,5 mm mallista riippuen, paneelin läpivientiholkki ø7 mm ([Farnell EC11 datasheet](https://www.farnell.com/datasheets/1837001.pdf)). Tämä mahtuu reilusti 22 mm:n sisäkorkeuteen, joten alkuperäinen "ei mahdu" -päätös oli liian varovainen. → **Etupaneeliin tulee EC11-tyyppinen enkooderi** (usein sisäänrakennetulla painikkeella) OLED-valikon selailuun ja parametrien säätöön.
+- **Enkooderi mahtuu kuitenkin** — valittu **Bourns PEC09-2320F-S0015** (9 mm:n kulmamalli, painike, M7-kierre ja mutteri; päätös 2026-12-24). Akseli on 6,5 mm ja rungon yläreuna 11,35 mm pääkortin pinnasta, kun tilaa on 15,4 mm (PEC09-datalehti REV. 09/19). Aiempi valinta PEC12R-2220F ei mahdu: akseli 10,0 mm, yläreuna noin 16,7 mm. Enkooderi juotetaan pääkortin etureunaan ja kiinnitetään mutterilla etupaneeliin.
 - **Tilan ilmaisu: kaksi monivärista (RGB/bi-color) tilaledia**: **GPSDO**-ledi (väri+vilkku/kiinteä kertoo OCXO:n kuritustilan, esim. vihreä kiinteä = disciplined, keltainen vilkkuva = acquiring/hakee lukkoa, punainen = vika) ja **NTP**-ledi (vastaavasti ajanjakelun tilan, esim. vihreä kiinteä = tarjoaa validia aikaa, keltainen vilkkuva = odottaa GNSS-fixiä, punainen = ei USB-host-yhteyttä/vika).
 - **Parametrien hallinta: etupaneelin enkooderi + OLED-valikko, ja/tai USB:n kautta.**
 - **Takapaneelin liittimet**: SMA (GNSS-antenni), BNC × 3 (1PPS OUT, REF OUT 10 MHz, AUX OUT ohjelmoitava), USB-C (host computer + virta, 5V). 1PPS saa oman fyysisen BNC-lähtönsä ulkoisia laitteita (taajuuslaskuri, oskilloskooppi ym.) varten USB-kellopalvelun rinnalle.
@@ -357,7 +357,7 @@ Aktiivinen GNSS-antenni (SMA, V_ANT + R_BIAS, antennisupervisor)
 - 10 MHz (tms.) -puskuri/jakovahvistin, BNC-ulostulo, 50 Ω
 - Si5351C-kellosyntetisaattori AUX-lähdölle (ohjelmoitava taajuus, perusominaisuus), ks. "Synteesi ja AUX-lähtö"
 - Näyttö: mono-OLED, I2C, **0.91" 128x32** (SSD1306-ajuri, ~36×12,5mm PCB)
-- Enkooderi: EC11-luokkaa, sisäänrakennetulla painikkeella, etupaneeliin
+- Enkooderi: Bourns PEC09-2320F-S0015 (painike, 30 pykälää / 15 pulssia), pääkortin etureunassa, mutteri etupaneelissa
 - Tilaledit: 2 kpl monivärinen (RGB/bi-color) — GPSDO, NTP
 - Liittimet (kaikki takapaneelissa): SMA (GNSS-antenni), BNC (1PPS OUT), BNC (REF OUT 10 MHz), BNC (AUX OUT, ohjelmoitava), USB-C (host + virta 5V)
 - Suurehko elektrolyyttikondensaattori OCXO:n lämmitysvirtapiikin puskurointiin USB-syötössä
@@ -368,7 +368,7 @@ Aktiivinen GNSS-antenni (SMA, V_ANT + R_BIAS, antennisupervisor)
 2. **Proof-of-concept penkillä**: Pico 2 -kehityskortti, paljas LEA-M8S pienellä carrier-piirillä (tai u-blox EVK-M8), MCP4725-breakout, valittu OCXO, 0.91" OLED-breakout, USB-CDC+ntp-shm-tyylinen PC-apuohjelma. Tavoite: validoida PIO-pohjainen PPS-kaappaus ja taajuuslaskenta, disciplining-algoritmi, USB-kellopalvelu ja virransyötön riittävyys ennen omaa piirilevyä.
 3. **Kytkentäkaavio (KiCad)** — LEA-M8S HIM:n minimisuunnittelu + antennisupervisor aktiiviantennille, Pico 2 -kortti, DAC, OCXO, OLED+tilaledit+enkooderi, USB-C, liittimet. Piirilevyn ääriviiva AKG 105.26:n sisämittojen mukaan (100 mm eurokortti, komponenttikorkeus ≤22 mm).
 4. **PCB-layout** — RF-osuudet (antenni, 10 MHz -ulostulo) 50 Ω kontrolloidulla impedanssilla, HIM:n EMI-suositukset I/O-linjoilla, OCXO pois lämpölähteiden läheltä (HIM 2.5), kaikki liittimet reunalle takapaneelin kohdalle.
-5. **Kotelo** — Fischer AKG1052680ME: etupaneeliin OLED-aukko, 2 tilaledin reiät ja enkooderin ø7 mm reikä; takapaneeliin SMA, 3× BNC (1PPS, REF 10 MHz, AUX) ja USB-C -aukot.
+5. **Kotelo** — Fischer AKG1052680ME: etupaneeliin OLED-aukko, 2 tilaledin reiät ja enkooderin 7,5 mm reikä; takapaneeliin SMA, 3× BNC (1PPS, REF 10 MHz, AUX) ja USB-C -aukot.
 6. **Firmware** — UBX-parsinta, PIO-pohjainen PPS-kaappaus/taajuuslaskenta ja disciplining-silmukka, OLED-status-UI + enkooderivalikko, tilaledien ohjaus, USB-CDC-kellopalvelu ja -konfigurointi.
 7. **Kalibrointi ja verifiointi** — 10 MHz verrataan referenssitaajuuslaskuriin/toiseen GPSDO:hon, NTP/PPS-tarkkuus tarkistetaan (chronyc tracking), pitkän ajan holdover-testi, OCXO:n lämmitysvirtapiikin mittaus USB-syötöstä.
 

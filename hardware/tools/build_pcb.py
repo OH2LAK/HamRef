@@ -78,7 +78,7 @@ for p in PARTS: ref_by_val.setdefault(p['value'], []).append(p['ref'])
 def R_(val, i=0): return ref_by_val[val][i]
 SMA, MOD = R_('UFL GNSS ANT'), R_('RP2350-Plus'); LEA = R_('LEA-M8S-0'); OCXO = R_('OSC5A2B02')
 BNC_REF, BNC_PPS, BNC_AUX = R_('UFL REF OUT'), R_('UFL 1PPS OUT'), R_('UFL AUX OUT')
-ENC = R_('ENC PEC12R horiz'); FPADS = R_('J FRONT PANEL')
+ENC = R_('ENC PEC09 horiz'); FPADS = R_('J FRONT PANEL')
 SI = R_('Si5351C-B-GM'); DAC = R_('AD5693R'); TPS = R_('TPS2065C'); LDO = R_('LP5907-3.3')
 holes = []   # no mounting holes: the board slides into the case grooves
 # u.FL connectors with pigtails to the rear-panel bulkheads (SMA, or BNC for the outputs): just inside the free rear strip
@@ -130,15 +130,15 @@ for ref_, (dx_, dy_, rot_) in SINE_BACK.items():
 for ref, xy in {R_('J RESET GNSS (short=reset)'): (62.5, 60), R_('J RUN (short=MCU reset)'): (70, 60),
                 R_('J SPARE GPIO'): (77, 56)}.items():
     place(ref, *xy)
-# front edge: right-angle encoder (body front face on the board edge, collar + shaft through the front panel) and the
+# front edge: right-angle encoder (body front face on the board edge, bushing + shaft through the front panel) and the
 # three edge pads (5V / DIN / GND) for the front-panel LED PCB
 ENC_X = 88.0
 for rot in (0, 90, 180, 270):
     place(ENC, 0, 0, rot)
     _A, _S1, _B = pad_pos(ENC, 'A'), pad_pos(ENC, 'S1'), pad_pos(ENC, 'B')
-    _ex = ((_S1[0]-_A[0])/2.5, (_S1[1]-_A[1])/2.5); _ey = ((_B[0]-_A[0])/5, (_B[1]-_A[1])/5)
+    _ex = ((_S1[0]-_A[0])/6.25, (_S1[1]-_A[1])/6.25); _ey = ((_B[0]-_A[0])/5, (_B[1]-_A[1])/5)
     def _loc(lx, ly): return (_A[0] + lx*_ex[0] + ly*_ey[0], _A[1] + lx*_ex[1] + ly*_ey[1])
-    face, back = _loc(-2.5, 2.5), _loc(5.9, 2.5)
+    face, back = _loc(-5.0, 2.5), _loc(8.3, 2.5)          # PEC09: mounting face 5.0 mm in front of the A/C/B row
     if face[1] > back[1] + 1: break
 place(ENC, ENC_X - face[0], BH - face[1], rot)   # pads are relative to the footprint origin at (0, 0)
 PAD_Y = BH - 0.3 - 1.25
@@ -574,6 +574,10 @@ def add_model(ref, name):
     m = pcbnew.FP_3DMODEL(); m.m_Filename = '${KIPRJMOD}/hamref.3dshapes/' + name
     m.m_Scale = pcbnew.VECTOR3D(1, 1, 1); m.m_Rotation = pcbnew.VECTOR3D(0, 0, 0); m.m_Offset = pcbnew.VECTOR3D(0, 0, 0)
     fps[ref].Models().push_back(m)
+# PEC09 encoder (datasheet REV. 09/19), footprint frame: A pin at (0, 0), shaft towards +x, shaft centre y = +2.5 (model y up), z 6.5
+wrl_box(os.path.join(SH, 'ENC_PEC09-2320F.wrl'), [(-1.65, 2.5, 0.0, 13.3, 9.7, 11.35, (0.75, 0.75, 0.78)), (8.5, 2.5, 3.0, 7.0, 7.0, 7.0, (0.8, 0.8, 0.82)),
+                                                  (18.5, 2.5, 3.5, 13.0, 6.0, 6.0, (0.7, 0.7, 0.73)), (5.4, 2.5, 0.1, 0.8, 2.0, 0.8, (0.75, 0.75, 0.78))])
+fps[ENC].Models().clear(); add_model(ENC, 'ENC_PEC09-2320F.wrl')
 add_model(OCXO, 'OCXO_OSC5A2B02_EST.wrl'); add_model(MOD, 'RP2350-Plus.wrl')
 
 # ---- silk ----------------------------------------------------------------

@@ -37,7 +37,7 @@ Full rationale and the architecture decision log: [`docs/architecture-and-plan.m
 
 **Fischer Elektronik AKG 105.26** (part AKG1052680ME) — an extruded aluminum mini case for 100 mm eurocards, 105 × 100.3 × 26 mm, natural anodized, with integrated cooling-fin channels. Front and rear panels are separate 2 mm cover plates.
 
-The 26 mm case height (≈22 mm usable panel height) ruled out the originally planned 240x240 color TFT. An EC11-class rotary encoder does fit, though (body ≈11.7×12–13×4.5–8.5 mm, ø7 mm panel bushing — verified against the Farnell EC11 datasheet), so the front panel keeps a physical control after all:
+The 26 mm case height (≈22 mm usable panel height) ruled out the originally planned 240x240 color TFT. A 9 mm right-angle rotary encoder does fit, though (Bourns PEC09: top 11.35 mm above the main PCB, M7 panel bushing, against 15.4 mm free), so the front panel keeps a physical control after all:
 
 | Panel | Contents |
 |---|---|
@@ -89,7 +89,7 @@ Key hardware decisions so far:
 | Oscillator | 5 V OCXO, analog EFC (CTI OSC5A2B02 selected for the prototype) | e.g. Trimble 65256 / IsoTemp 143-141 / CTI OC5SVC25 / Bliley NV47M1008 class part — physical height inside the 22 mm case is still open, see architecture doc. |
 | Enclosure | Fischer Elektronik AKG 105.26 (AKG1052680ME) | 105 × 100.3 × 26 mm extruded aluminum, 100 mm eurocard. |
 | Display | 0.91" 128x32 mono OLED, I2C | Bare SSD1306/SSD1315 glass (30 × 11.5 mm, active area 22.4 × 5.6 mm, 14-pin solder FPC) on the front panel PCB; its charge-pump and reset parts are on the panel. Firmware must support SSD1315 init (SSD1306-compatible). |
-| Front panel | OLED + 2 multicolor LEDs (GPSDO, NTP) + rotary encoder | Front and rear panels are 2 mm FR4 PCBs (matte black mask, white silkscreen), see `hardware/panels/`. The front panel carries the bare 0.91" OLED glass (FPC soldered to the panel) and the LEDs, and solders to six edge pads on the main PCB; the encoder (Bourns PEC12R horizontal) sits on the main PCB front edge. LED color/blink pattern encodes state (firmware TBD). |
+| Front panel | OLED + 2 multicolor LEDs (GPSDO, NTP) + rotary encoder | Front and rear panels are 2 mm FR4 PCBs (matte black mask, white silkscreen), see `hardware/panels/`. The front panel carries the bare 0.91" OLED glass (FPC soldered to the panel) and the LEDs, and solders to six edge pads on the main PCB; the encoder (Bourns PEC09, right-angle) sits on the main PCB front edge and is fixed to the panel with its nut. LED color/blink pattern encodes state (firmware TBD). |
 | Rear panel | SMA (GNSS antenna), SMA or BNC (1PPS OUT, REF OUT, AUX OUT), USB-C (host + 5V power) | u.FL on the main PCB, pigtails to bulkhead connectors; the main PCB keeps a 10 mm free strip along the rear edge for the connector bodies. |
 | Power + host link | USB-C | Powers the device (5V); CDC-ACM carries PPS/NMEA to a host-side helper feeding chrony (SHM/PPS refclock), and doubles as the configuration interface alongside the encoder/OLED menu. |
 
@@ -156,7 +156,11 @@ Design decisions are based on:
 - u-blox LEA-M8S Data Sheet (UBX-16010205)
 - u-blox LEA-M8S/M8T Hardware Integration Manual (UBX-15030060)
 - Fischer Elektronik AKG1052680ME data sheet (enclosure)
-- Raspberry Pi RP2350 datasheet and Waveshare RP2350-Plus schematic / STEP model (`docs/datasheets/`)
+- Raspberry Pi RP2350 datasheet and Waveshare RP2350-Plus schematic / STEP model
+- CTI OSC5A2B02 / OSC5A2B04 OCXO data
+- Bourns PEC09 encoder datasheet
+
+See the index with links in [`docs/datasheets/README.md`](docs/datasheets/README.md).
 
 ## License
 

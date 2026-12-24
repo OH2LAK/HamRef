@@ -39,6 +39,6 @@ Typical result (8 h, 4 seeds): locks in ~25 min, PLL phase rms 80-100 ns (limite
 
 - `efc_ppb_per_lsb` and `dac_mid` in `disc_default_cfg()` are placeholders. Step the DAC and measure the real OCXO sensitivity.
 - Verify the PIO program on a real board (10 MHz level, PPS polarity); PPS is assumed active-high rising edge.
-- OLED, encoder, LEDs, Si5351C, UBX configuration of the LEA-M8S (TIMEPULSE = 1 Hz, NMEA only), host helper for chrony SHM.
+- OLED, encoder (Bourns PEC09-2320F-S0015: 30 detents but 15 pulses per turn, so one detent = half a quadrature cycle = 2 edges), LEDs, Si5351C, UBX configuration of the LEA-M8S (TIMEPULSE = 1 Hz, NMEA only), host helper for chrony SHM.
 - Antenna status on the OLED: poll UBX-MON-HW and show **ANT SHORT** when `aStatus` = 3 (short detection is on by default in the LEA-M8S-0-10), and **CHECK ANTENNA** when no satellite is received for about 1 minute. Proto v0.1 rev B also has open-circuit detection (U12 -> LEA-M8S pin 20): enable the `ocd` bit in UBX-CFG-ANT at start-up and show **ANT OPEN** when `aStatus` = 4. Verify the polarity on hardware first, see section 6 of `docs/hardware/board-finishing-checklist.md`. OPEN is information only (DC-blocked splitters and passive antennas look open).
 - Finer phase resolution (time-interval counter or ADC-based) would remove the 100 ns quantisation.

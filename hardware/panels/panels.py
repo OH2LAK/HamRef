@@ -23,6 +23,7 @@ SCREW_PAD = 6.0                # GND ring around each plated screw hole: the scr
 BOARD_W = 100.0
 X0 = (PW - BOARD_W) / 2        # 2.5 mm
 PCB_TOP_Z = 8.6                # main PCB top surface above the outer case bottom (card bottom 7.0 mm + 1.6 mm PCB, Fischer drawing)
+ENC_BX, ENC_SHAFT_Z, ENC_LUG = 88.0, 6.5, 6.0   # encoder: main-board x, shaft centre above the main PCB, lug below the shaft centre
 CL = 0.3                       # copper to cut-out / edge clearance
 
 def zy(z): return PH - z       # height above the outer case bottom -> panel y
@@ -221,8 +222,19 @@ def route(p, name):
 def card_line(p):
     """inside silk: top surface of the main PCB (z = 8.6 mm), broken at the J6 pads; the name sits below it, behind the card edge"""
     y = zy(PCB_TOP_Z); fx0, fx1 = 62.2, 82.5        # clear of the six solder pads (x 62.9 ... 81.8)
-    for x0, x1 in ((6.0, fx0), (fx1, PW - 6.0)): p.seg((x0, y), (x1, y), pcbnew.B_SilkS, 0.15)
+    ex = X0 + ENC_BX                                # and of the encoder lug slot
+    for x0, x1 in ((6.0, fx0), (fx1, ex - 1.9), (ex + 1.9, PW - 6.0)): p.seg((x0, y), (x1, y), pcbnew.B_SilkS, 0.15)
     p.text('MAIN PCB TOP', 46.3, y + 0.95, 0.8, pcbnew.B_SilkS)
+
+def polarity_marks(p):
+    """inside silk: LED orientation and diode cathode. SK6812MINI-E: the lead with the cut (45 deg) corner is GND
+    (datasheet pin 3; same corner is marked in the foostan/kbd and marbastlib footprints); D1: bar at the cathode (pad 1)"""
+    x = X0 + 71.5 - 2.65                            # GND pad column (seen from outside: upper left pad)
+    for ref, y in (('LED1', 6.0), ('LED2', 10.5)):
+        t = pcbnew.PCB_SHAPE(p.b); t.SetShape(pcbnew.SHAPE_T_POLY); t.SetLayer(pcbnew.B_SilkS); t.SetFilled(True); t.SetWidth(0)
+        t.SetPolyPoints([V(x - 1.4, y - 1.6), V(x - 0.35, y - 1.6), V(x - 1.4, y - 0.55)]); p.b.Add(t)
+        p.text('GND', x - 3.1, y - 1.1, 0.8, pcbnew.B_SilkS); p.text(ref, x - 3.4, y + 0.6, 0.8, pcbnew.B_SilkS)
+    p.seg((10.5, 6.6), (10.5, 7.8), pcbnew.B_SilkS, 0.25); p.text('D1', 9.1, 7.2, 0.8, pcbnew.B_SilkS)
 
 def front():
     p = Panel('front'); p.common()
@@ -272,16 +284,17 @@ def front():
         p.smd(ref, x, y, [(n, -dx, dy, w, h, nt) for n, dx, dy, w, h, nt in pd], val)    # pad 1 (5V) towards the LED
     # ---- solder pads to the main PCB edge pads J6 (3V3 / SCL / SDA / DIN / 5V / GND, main-board x 61.6 ... 78.1, 3.3 mm pitch)
     PAD_H = 3.0
-    card_line(p)
+    card_line(p); polarity_marks(p)
     PY = zy(PCB_TOP_Z) - PAD_H / 2             # pad spans z = 8.6 ... 11.6 mm: right-angle fillet with the main-PCB pad
     for k, nt in enumerate(('3V3', 'SCL', 'SDA', 'DIN', '5V', 'GND')):
         p.smd('PAD_' + nt, fx(61.6 + 3.3 * k), PY, [(1, 0, 0, 2.4, PAD_H, nt)], attr_smd=False)
     # keep parts and tracks off the band where the main PCB edge meets the panel (z 7.0 ... 8.6 mm), except the pads
     keepout(p, 6.0, zy(PCB_TOP_Z) + 0.05, PW - 6.0, zy(6.6), pour=True)
-    # ---- encoder: Bourns PEC12R-2220F right-angle (main PCB, SW1): 7 mm collar + 6 mm shaft through the panel, no nut
-    ENC_SHAFT_Z = 7.0                          # TODO: shaft centre height above the main PCB from the PEC12R-2xxxF drawing
-    EX, EY = fx(88.0), zy(PCB_TOP_Z + ENC_SHAFT_Z)
+    # ---- encoder: Bourns PEC09-2320F-S0015 right-angle (main PCB, SW1): M7 x 0.75 bushing through the panel, washer + nut outside.
+    # Datasheet REV. 09/19: shaft centre 6.5 mm above the main PCB; locating lug 2.0 x 0.8 mm, 6.0 mm below the shaft centre
+    EX, EY = fx(ENC_BX), zy(PCB_TOP_Z + ENC_SHAFT_Z)
     p.npth('H_ENC', EX, EY, 7.5); keepout(p, EX - 4.3, EY - 4.3, EX + 4.3, EY + 4.3)
+    p.rrect(EX, EY + ENC_LUG, 2.6, 1.4, 0.6); keepout(p, EX - 1.8, EY + 4.3, EX + 1.8, EY + ENC_LUG + 1.2)   # lug slot, hidden by the knob
     # ---- hand-routed (locked) I2C and 3V3 from the FPC pads to the edge pads: under the glass, below the window, then over
     # the edge-pad row from above. The 0.62 mm FPC pitch is too tight for the autorouter. y of FPC pin i: WY + (7.5 - i) * 0.62
     py = lambda i: WY + (7.5 - i) * 0.62
