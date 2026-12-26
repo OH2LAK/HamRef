@@ -1,10 +1,11 @@
 Item,Part,Source / LCSC,Qty per unit,Notes
 GNSS ANT pigtail,"KH-SMAKW-IPEX-RG1.78-50 (u.FL gen 1 to SMA female bulkhead, 50 mm, RG1.78)",LCSC C7541956,1,J2 to the rear panel; always SMA
 "Output pigtails, SMA option",KH-SMAKW-IPEX-RG1.78-50,LCSC C7541956,3,"J3 10 MHz, J4 1PPS, J5 AUX (same part as the splitter)"
-"Output pigtails, BNC option","u.FL to BNC female bulkhead pigtail, about 50-100 mm, RG1.13/RG1.78",not found at LCSC (AliExpress etc.),3,"instead of the SMA option; check the D-hole size (panel: 9.7 mm, flat 9.0 mm)"
+"Output BNC option, connector","HL2-BNC-50KY (BNC female bulkhead, 3/8-32 UNEF thread, solder pin, with nut, washer and ground lug)",LCSC C22468765,3,"instead of the SMA option; fits the 9.7 mm / 9.0 mm D hole by its drawing, not yet tried"
+"Output BNC option, cable","KHA-(RG1.13)-TX80-IPEX-221 (u.FL gen 1 to open end, 80 mm, RG1.13)",LCSC C7501991,3,solder to the BNC pin and ground lug. A ready-made u.FL to BNC female pigtail also works if its thread is 3/8-32 (small bulkhead); the common 1/2-28 type does not fit: its inner flange hits the main PCB
 Encoder,"Bourns PEC09-2320F-S0015 (right-angle PC pins, M7 bushing with nut and washer, 30 detents / 15 pulses, push switch 0.5 mm, 20 mm flatted 6 mm shaft)",Mouser / DigiKey,1,"SW1, hand-soldered after the nut is tightened on the front panel; any PEC09-2x20F-S00xx fits (not the -T or -N versions)"
 Shunt jumpers,"DEALON M254D-02-135-B, 2.54 mm, open top with grip tab",LCSC C2998929,2,"JP1, JP3; J7/J8 reset pins are shorted with tweezers"
 Knob,"knob for 6 mm D shaft, 13.5-14 mm diameter",-,1,"covers the encoder nut (12.7 mm) and the lug slot, clear of the panel screw heads"
 OLED glass,"0.91in 128x32 I2C OLED glass, 14-pin solder FPC 0.62 mm pitch (SSD1306/SSD1315), e.g. HS91L02W2C01 or N091-2832TSWFG02-H14",LCSC C5248081 / C2890599 (check pin order),1,"glued behind the front-panel window, FPC hand-soldered to the panel (DS1); or taken off a 0.91in module"
-Front panel PCB,"panel_front (2.0 mm, matte black, white silk) with 2x SK6812MINI-E + 2x 100 nF assembled",JLCPCB,1,hardware/panels
+Front panel PCB,"panel_front (2.0 mm, matte black, white silk) bare board",JLCPCB,1,hardware/panels; its 15 parts (BOM_front.csv) are hand-soldered
 Rear panel PCB,"panel_rear (2.0 mm, matte black, white silk)",JLCPCB,1,hardware/panels

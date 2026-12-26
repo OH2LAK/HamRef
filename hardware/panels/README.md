@@ -36,7 +36,8 @@ Connector axes are 16.0 mm above the case bottom (7.4 mm above the main PCB).
 SMA D hole: 6.5 mm, flat 6.1 mm (as on the splitter). BNC option: a ring of 0.7 mm
 holes at 1.25 mm pitch traces a 9.7 mm D hole with a 9.0 mm flat (3/8-32 UNEF
 bulkhead). Break the ring out with pliers and file the webs to the line.
-**Check the BNC D size against the pigtail you buy.** The SMA flat (and the BNC flat) is on the right as seen from behind.
+**Only the small BNC bulkhead (3/8-32 thread) fits.** The common 1/2-28 type needs a hole of about 13 mm, and its
+inner flange (about 17 mm) would hit the main PCB and the next connector. Parts: `../proto-v0.1/fab/order_extras.csv`. The SMA flat (and the BNC flat) is on the right as seen from behind.
 
 ## Gerbers
 `panel_front_gerber_JLCPCB.zip`, `panel_rear_gerber_JLCPCB.zip`
@@ -47,7 +48,7 @@ bulkhead). Break the ring out with pliers and file the webs to the line.
 then export Gerbers + drill with kicad-cli (see `../tools/make_panels.sh`).
 
 ## To verify before ordering
-- BNC D size (the encoder hole height is checked against the PEC09 datasheet drawing)
+- BNC D size against the real connector, if BNC is used (the encoder hole height is checked against the PEC09 datasheet drawing)
 - CPL rotations of the reverse-mount LEDs and their polarity in the JLCPCB DFM / 3D view
 - OLED window position against the real glass (put the glass on a printout of the panel)
 - CPL rotation of D1 (cathode = pad 1, to 3V3)
